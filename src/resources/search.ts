@@ -13,22 +13,20 @@ import { path } from '../internal/utils/path';
  */
 export class Search extends APIResource {
   /**
-   * Search for creators using natural language queries. The AI understands intent
-   * and context to match creators based on content themes, audience demographics,
-   * and style.
+   * Find Instagram creators from a natural-language brief. Each result includes
+   * ranking, reasons, and available evidence.
    *
-   * The response includes a `search_id` that can be used with `GET /v1/search/{id}`
-   * to paginate through results for free.
+   * **Small trial:** Set `limit: 5` for a maximum API-key/OAuth search cost of 35
+   * credits (\$0.35). Changing the limit changes the billing cap; omitting it
+   * uses 25. Payment-protocol requests follow their separate quote rules.
    *
-   * **Use cases:**
+   * **Before sending:** Expand optional fields to inspect and change the limit.
+   * Playground calls use real credits.
    *
-   * - Find creators in a specific niche ("vegan food bloggers in LA")
-   * - Discover creators with specific audience characteristics ("fitness influencers
-   *   with millennial audience")
-   * - Search by content style ("creators who post cinematic travel videos")
-   *
-   * Also callable as the `search_creators` MCP tool — see
-   * [the MCP server guide](/guides/mcp-server) for setup.
+   * The POST delivers its visible results together. Use the returned `search_id` to
+   * reread saved results for free; inspect
+   * [search quality](/concepts/semantic-search#search-quality) before displaying
+   * scores.
    *
    * **Pricing**: 25 credits base + 2 credits per creator returned
    *
@@ -80,7 +78,8 @@ export type SearchRetrieveResponsesQueryCursor = QueryCursor<SearchRetrieveRespo
  */
 export interface MatchInfo {
   /**
-   * Rerank relevance as a 0-1 confidence. Mirrors `score`.
+   * Relevance value from 0 to 1. Mirrors `score`; interpret it using
+   * `ranking_source`.
    */
   confidence: number;
 
@@ -92,9 +91,9 @@ export interface MatchInfo {
   evidence: Array<MatchInfo.Evidence>;
 
   /**
-   * True when `confidence` is at/below the low-confidence threshold. A non-breaking
-   * marker for the weak tail so you can separate "weaker matches" instead of
-   * treating every result as a strong match.
+   * True when `confidence` is at or below the low-confidence threshold. Use this
+   * flag to group candidates for additional review. It does not change which results
+   * are returned.
    */
   low_confidence: boolean;
 
@@ -109,10 +108,10 @@ export interface MatchInfo {
   score: number;
 
   /**
-   * Whether this individual result was covered by AI reranking or conservatively
-   * reconciled from retrieval. Treat absence as reranked for responses from older
-   * servers during rolling deployment. Do not present `score` as an AI fit score for
-   * retrieval_fallback results.
+   * How this result was ranked: `reranked` uses AI relevance scoring;
+   * `retrieval_fallback` uses discovery ranking. When omitted, treat the result as
+   * `reranked`. Retrieval scores describe discovery relevance rather than campaign
+   * fit.
    */
   ranking_source?: 'reranked' | 'retrieval_fallback';
 }
@@ -123,10 +122,9 @@ export namespace MatchInfo {
    */
   export interface Evidence {
     /**
-     * Verbatim sentence copied from the source post caption/transcript that best
-     * supports this reason. Present only for `post_evidence` reasons where a genuinely
-     * supporting sentence exists — omitted (null) rather than filled with unrelated
-     * post text. Never model-generated.
+     * Supporting text copied verbatim from a source post caption or transcript.
+     * Present for `post_evidence` reasons when a supporting quote is available;
+     * otherwise null.
      */
     evidence_quote: string | null;
 
@@ -137,16 +135,16 @@ export namespace MatchInfo {
 
     /**
      * How grounded a match reason is, strongest first. `post_evidence`: backed by a
-     * specific post you can open (see `source_post_id` / `evidence_quote`).
-     * `profile_fact`: backed by a stored profile fact without a clickable source post
-     * — weaker than post-backed. `inferred`: model reasoning over the profile with no
-     * direct post evidence.
+     * specific source post, identified by `source_post_id` with supporting text in
+     * `evidence_quote`. `profile_fact`: backed by a profile fact without post
+     * evidence. `inferred`: model reasoning over the profile with no direct post
+     * evidence.
      */
     provenance: 'post_evidence' | 'profile_fact' | 'inferred';
 
     /**
-     * Post that evidences this reason (use with GET /v1/posts/{id}), or null for
-     * non-post-backed reasons.
+     * Identifier of the source post supporting this reason, or null for
+     * non-post-backed reasons. This identifier is not a public post URL.
      */
     source_post_id: string | null;
 
@@ -181,10 +179,9 @@ export interface SearchCreateResponse {
   total: number;
 
   /**
-   * Whether results were fully AI-reranked, partially reranked, or returned from
-   * retrieval fallback. Treat absence as reranked for responses from older servers
-   * during rolling deployment. Inspect each match.ranking_source before presenting
-   * its score as an AI fit score.
+   * How results were ranked: all with AI relevance scoring, a mix of AI and
+   * discovery ranking, or discovery ranking throughout. When omitted, treat the
+   * response as `reranked`. Use each `match.ranking_source` to interpret its score.
    */
   quality?:
     | SearchCreateResponse.UnionMember0
@@ -298,7 +295,7 @@ export interface SearchCreateParams {
   filters?: SearchCreateParams.Filters;
 
   /**
-   * Maximum results to return
+   * Maximum results to return. Start with 5 for a small trial; default is 25.
    */
   limit?: number;
 

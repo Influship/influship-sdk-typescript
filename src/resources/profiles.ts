@@ -10,8 +10,8 @@ import { path } from '../internal/utils/path';
  */
 export class Profiles extends APIResource {
   /**
-   * Retrieve detailed profile data including metrics, growth statistics, and
-   * activity information from our database.
+   * Retrieve an Instagram profile's identity, metrics, growth statistics, and
+   * activity information.
    *
    * **Response includes:**
    *
@@ -44,9 +44,10 @@ export class Profiles extends APIResource {
    *
    * **Response includes:**
    *
-   * - `found`: Array of profiles that exist in our database
-   * - `not_found`: Array of profiles that weren't found (consider live scraping
-   *   these)
+   * - `data`: Array of resolved profiles
+   * - `not_found`: Array of profiles that weren't found. Use
+   *   [on-demand ingestion](/guides/ingest-creators-on-demand) to add a public
+   *   Instagram handle
    *
    * Also callable as the `lookup_profiles` MCP tool — see
    * [the MCP server guide](/guides/mcp-server) for setup.

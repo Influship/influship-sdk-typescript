@@ -7,7 +7,7 @@ import { RequestOptions } from '../../internal/request-options';
 import { path } from '../../internal/utils/path';
 
 /**
- * Fetch fresh data directly from social platforms in real-time. Use when you need the most current information or data for profiles not yet in our database.
+ * Research Instagram, TikTok, and YouTube profiles, content, metrics, and transcripts with live platform endpoints.
  */
 export class Youtube extends APIResource {
   /**

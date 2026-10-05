@@ -30,7 +30,7 @@ describe('resource search', () => {
         followers: { max: 500000, min: 50000 },
         verified: true,
       },
-      limit: 10,
+      limit: 5,
       platforms: ['instagram'],
     });
   });

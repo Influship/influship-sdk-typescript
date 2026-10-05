@@ -8,7 +8,7 @@ import { RequestOptions } from '../../internal/request-options';
 import { path } from '../../internal/utils/path';
 
 /**
- * Fetch fresh data directly from social platforms in real-time. Use when you need the most current information or data for profiles not yet in our database.
+ * Research Instagram, TikTok, and YouTube profiles, content, metrics, and transcripts with live platform endpoints.
  */
 export class Instagram extends APIResource {
   /**
@@ -74,17 +74,17 @@ export class Instagram extends APIResource {
   }
 
   /**
-   * Fetch fresh Instagram profile data directly from Instagram in real-time. Use
-   * this when you need the most current follower counts, bio, or recent activity.
+   * Retrieve Instagram profile details, follower counts, bio, and recent activity.
    *
-   * **When to use live scraping:**
+   * **Use this endpoint to:**
    *
-   * - Profile not found in our database
-   * - Need real-time follower/engagement data
-   * - Verifying current profile status before campaign
+   * - Research a known Instagram account
+   * - Retrieve profile metrics and recent posts
+   * - Review a profile before a campaign
    *
-   * **Note:** Live scraping is slower than cached data (2-5 seconds) and costs more.
-   * Use cached endpoints when freshness isn't critical.
+   * For creator summaries and campaign research, use
+   * [profile lookup](/api-reference/profiles/get-profile-by-platform-and-username).
+   * See [data freshness](/guides/data-freshness) to choose the data you need.
    *
    * If a complete requested profile cannot be recovered within the request deadline,
    * this endpoint returns `503` with `service_unavailable`. Preserve any cached
@@ -94,9 +94,9 @@ export class Instagram extends APIResource {
    * The profile response returns an empty `posts[]` array unless
    * `include_posts=true`. When posts are included, `post_limit` accepts 1-50 and
    * defaults to 12. The array contains the recent posts available in Instagram's
-   * source response, up to that limit. Video posts include a fresh `video_url`. This
-   * is the cheapest bulk-download path: 0.5 credits ($0.005) per profile call vs 1
-   * credit per individual raw-post call.
+   * source response, up to that limit. Video posts include a fresh `video_url`. A
+   * profile request costs 0.5 credits ($0.005), compared with 1 credit for each
+   * individual post lookup.
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error

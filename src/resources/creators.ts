@@ -15,9 +15,9 @@ export class Creators extends APIResource {
    * Retrieve a creator's profile including AI-generated summary, content themes, and
    * optionally their linked social profiles.
    *
-   * **What is a Creator?** A creator is a cross-platform entity representing a
-   * person or brand. They may have profiles on multiple social networks (Instagram,
-   * YouTube, TikTok, etc.) that are linked together.
+   * **What is a Creator?** A creator represents a person or brand. Use
+   * `include=profiles` to retrieve their linked Instagram accounts alongside the
+   * creator's summary and content themes.
    *
    * **Include options:**
    *
@@ -44,8 +44,8 @@ export class Creators extends APIResource {
   }
 
   /**
-   * Fast typeahead search for creators by name or username. Optimized for
-   * search-as-you-type UIs with sub-100ms response times.
+   * Find creators by name or username as a user types. Results identify the matching
+   * field and value.
    *
    * **Matching behavior:**
    *
@@ -198,7 +198,7 @@ export namespace CreatorRetrieveResponse {
     analysis_fact_count: number | null;
 
     /**
-     * When the synthesized creator analysis was last generated
+     * When the creator analysis was last generated
      */
     analysis_updated_at: string | null;
 
@@ -391,10 +391,10 @@ export namespace CreatorMatchResponse {
       export interface Reason {
         /**
          * How grounded a match reason is, strongest first. `post_evidence`: backed by a
-         * specific post you can open (see `source_post_id` / `evidence_quote`).
-         * `profile_fact`: backed by a stored profile fact without a clickable source post
-         * — weaker than post-backed. `inferred`: model reasoning over the profile with no
-         * direct post evidence.
+         * specific source post, identified by `source_post_id` with supporting text in
+         * `evidence_quote`. `profile_fact`: backed by a profile fact without post
+         * evidence. `inferred`: model reasoning over the profile with no direct post
+         * evidence.
          */
         provenance: 'post_evidence' | 'profile_fact' | 'inferred';
 
@@ -404,8 +404,8 @@ export namespace CreatorMatchResponse {
         text: string;
 
         /**
-         * Verbatim sentence from the source post that best supports this reason. Present
-         * only for `post_evidence` reasons where a genuinely supporting sentence exists.
+         * Supporting text copied verbatim from a source post. Present for `post_evidence`
+         * reasons when a supporting quote is available.
          */
         evidence_quote?: string;
 
