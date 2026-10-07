@@ -17,8 +17,10 @@ export class Instagram extends APIResource {
    * product mentions, music attribution, location, display resources, and video
    * versions.
    *
-   * **Note:** These fields are only guaranteed on this raw single-post lookup.
-   * Cached post-list endpoints may not include them.
+   * Post-page fields are returned when available. An omitted `view_count` means the
+   * video view count is unavailable; preserve previously known metrics rather than
+   * substituting zero. Cached post-list responses expose their documented subset of
+   * fields.
    *
    * Returns fresh `video_url` (single best stream) and `video_versions[]`
    * (multi-bitrate). These are signed Instagram CDN URLs valid for ~24h — download
@@ -101,6 +103,11 @@ export class Instagram extends APIResource {
    * source response, up to that limit. Video posts include a fresh `video_url`. A
    * profile request costs 0.5 credits ($0.005), compared with 1 credit for each
    * individual post lookup.
+   *
+   * Available recent posts include photos, carousels, and videos. An unavailable
+   * total profile media count is returned as `media_count: null`; an unavailable
+   * video view count is omitted. Preserve previously known metrics rather than
+   * substituting zero. `posts.length` counts this response, not the profile total.
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
