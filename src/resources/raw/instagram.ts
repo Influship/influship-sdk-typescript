@@ -480,6 +480,11 @@ export namespace InstagramTranscriptResponse {
   }
 }
 
+/**
+ * A validated Instagram post with available media and observed engagement.
+ * Unavailable or gated media returns a temporary failure rather than an empty post
+ * or proof of deletion. Hidden or unavailable video views are omitted.
+ */
 export interface InstagramGetPostResponse {
   data: InstagramSinglePostResponse;
 }
