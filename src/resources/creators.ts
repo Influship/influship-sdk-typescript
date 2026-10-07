@@ -21,7 +21,9 @@ export class Creators extends APIResource {
    *
    * **Include options:**
    *
-   * - `profiles`: Include all linked social profiles with metrics
+   * - `profiles`: Include linked accounts on supported API platforms (currently
+   *   Instagram) with metrics. Other linked platforms are omitted; the list can be
+   *   empty.
    *
    * Also callable as the `get_creator` MCP tool — see
    * [the MCP server guide](/guides/mcp-server) for setup.
@@ -57,7 +59,8 @@ export class Creators extends APIResource {
    *
    * - `creator_only`: Return only the creator entity
    * - `matched_platforms`: Return only profiles that matched the query
-   * - `all_platforms`: Return all linked profiles (default)
+   * - `all_platforms`: Return all linked profiles on supported API platforms
+   *   (currently Instagram; default)
    *
    * Also callable as the `autocomplete_creators` MCP tool — see
    * [the MCP server guide](/guides/mcp-server) for setup.
