@@ -17,6 +17,12 @@ export class Instagram extends APIResource {
    * product mentions, music attribution, location, display resources, and video
    * versions.
    *
+   * Unavailable optional captions, tags, location, music, or display variants are
+   * omitted or returned as null without invalidating usable media. Missing optional
+   * metadata does not establish that a post has no tags, location, music, or paid
+   * partnership. Required identity, engagement counts, timestamps, and media remain
+   * validated.
+   *
    * Post-page fields are returned when available. An omitted `view_count` means the
    * video view count is unavailable; preserve previously known metrics rather than
    * substituting zero. Cached post-list responses expose their documented subset of
@@ -115,8 +121,9 @@ export class Instagram extends APIResource {
    * are not charged for `503` responses.
    *
    * Incomplete required identity, engagement, or selected media produces an
-   * acquisition error. Missing optional bio links or pronouns do not invalidate a
-   * profile.
+   * acquisition error. Missing optional bio links, pronouns, captions, tags,
+   * location, or music do not invalidate usable profile content. Treat missing
+   * optional metadata as unknown rather than proof of its absence.
    *
    * **Pricing**: 0.5 credits per profile scraped ($0.005)
    *
