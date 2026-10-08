@@ -114,6 +114,10 @@ export class Instagram extends APIResource {
    * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
    * are not charged for `503` responses.
    *
+   * Incomplete required identity, engagement, or selected media produces an
+   * acquisition error. Missing optional bio links or pronouns do not invalidate a
+   * profile.
+   *
    * **Pricing**: 0.5 credits per profile scraped ($0.005)
    *
    * @example
