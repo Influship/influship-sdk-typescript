@@ -28,6 +28,10 @@ export class Creators extends APIResource {
    * Also callable as the `get_creator` MCP tool — see
    * [the MCP server guide](/guides/mcp-server) for setup.
    *
+   * A creator awaiting its first successful acquisition returns HTTP 202 with only
+   * its ID and `status: "pending"`. Retry after the `Retry-After` interval. Pending
+   * responses are not charged. Hidden or unavailable creators return 404.
+   *
    * **Pricing**: 0.1 credits per request ($0.001)
    *
    * @example

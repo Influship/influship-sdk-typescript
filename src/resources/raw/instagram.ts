@@ -229,6 +229,18 @@ export namespace InstagramSinglePostResponse {
 
     carousel_items?: Array<Post.CarouselItem>;
 
+    /**
+     * Observed carousel child positions, identities and media types, including
+     * children whose media URLs are unavailable.
+     */
+    carousel_manifest?: Array<Post.CarouselManifest>;
+
+    /**
+     * Total carousel media count when available. Some children may be absent from
+     * carousel_items if unavailable.
+     */
+    carousel_media_count?: number;
+
     coauthor_usernames?: Array<string>;
 
     display_resources?: Array<Post.DisplayResource>;
@@ -242,6 +254,8 @@ export namespace InstagramSinglePostResponse {
     location?: Post.Location | null;
 
     music_attribution?: Post.MusicAttribution | null;
+
+    owner_id?: string;
 
     owner_username?: string;
 
@@ -268,9 +282,19 @@ export namespace InstagramSinglePostResponse {
 
       is_video: boolean;
 
+      platform_media_id?: string;
+
       thumbnail_url?: string;
 
       video_url?: string;
+    }
+
+    export interface CarouselManifest {
+      index: number;
+
+      is_video: boolean;
+
+      platform_media_id?: string;
     }
 
     export interface DisplayResource {
@@ -381,6 +405,18 @@ export namespace InstagramTranscriptResponse {
 
     carousel_items?: Array<Post.CarouselItem>;
 
+    /**
+     * Observed carousel child positions, identities and media types, including
+     * children whose media URLs are unavailable.
+     */
+    carousel_manifest?: Array<Post.CarouselManifest>;
+
+    /**
+     * Total carousel media count when available. Some children may be absent from
+     * carousel_items if unavailable.
+     */
+    carousel_media_count?: number;
+
     coauthor_usernames?: Array<string>;
 
     display_resources?: Array<Post.DisplayResource>;
@@ -394,6 +430,8 @@ export namespace InstagramTranscriptResponse {
     location?: Post.Location | null;
 
     music_attribution?: Post.MusicAttribution | null;
+
+    owner_id?: string;
 
     owner_username?: string;
 
@@ -420,9 +458,19 @@ export namespace InstagramTranscriptResponse {
 
       is_video: boolean;
 
+      platform_media_id?: string;
+
       thumbnail_url?: string;
 
       video_url?: string;
+    }
+
+    export interface CarouselManifest {
+      index: number;
+
+      is_video: boolean;
+
+      platform_media_id?: string;
     }
 
     export interface DisplayResource {
@@ -619,6 +667,18 @@ export namespace InstagramGetProfileResponse {
 
       carousel_items?: Array<Post.CarouselItem>;
 
+      /**
+       * Observed carousel child positions, identities and media types, including
+       * children whose media URLs are unavailable.
+       */
+      carousel_manifest?: Array<Post.CarouselManifest>;
+
+      /**
+       * Total carousel media count when available. Some children may be absent from
+       * carousel_items if unavailable.
+       */
+      carousel_media_count?: number;
+
       coauthor_usernames?: Array<string>;
 
       display_resources?: Array<Post.DisplayResource>;
@@ -632,6 +692,8 @@ export namespace InstagramGetProfileResponse {
       location?: Post.Location | null;
 
       music_attribution?: Post.MusicAttribution | null;
+
+      owner_id?: string;
 
       owner_username?: string;
 
@@ -658,9 +720,19 @@ export namespace InstagramGetProfileResponse {
 
         is_video: boolean;
 
+        platform_media_id?: string;
+
         thumbnail_url?: string;
 
         video_url?: string;
+      }
+
+      export interface CarouselManifest {
+        index: number;
+
+        is_video: boolean;
+
+        platform_media_id?: string;
       }
 
       export interface DisplayResource {
