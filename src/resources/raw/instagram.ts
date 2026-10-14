@@ -37,7 +37,7 @@ export class Instagram extends APIResource {
    * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
    * are not charged for `503` responses.
    *
-   * **Pricing**: 1 credit per post scraped ($0.01)
+   * **Pricing**: 0.18 credits per post scraped ($0.0018)
    *
    * @example
    * ```ts
@@ -61,14 +61,14 @@ export class Instagram extends APIResource {
    * advertised request price.
    *
    * Returns fresh `video_url` and `video_versions[]` per post (signed IG CDN URLs,
-   * ~24h validity). Batch up to 20 posts at 1 credit ($0.01) each.
+   * ~24h validity). Batch up to 20 posts at 0.18 credits ($0.0018) each.
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
    * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
    * are not charged for `503` responses.
    *
-   * **Pricing**: 1 credit per post scraped ($0.01)
+   * **Pricing**: 0.18 credits per post scraped ($0.0018)
    *
    * @example
    * ```ts
@@ -106,9 +106,8 @@ export class Instagram extends APIResource {
    * The profile response returns an empty `posts[]` array unless
    * `include_posts=true`. When posts are included, `post_limit` accepts 1-50 and
    * defaults to 12. The array contains the recent posts available in Instagram's
-   * source response, up to that limit. Video posts include a fresh `video_url`. A
-   * profile request costs 0.5 credits ($0.005), compared with 1 credit for each
-   * individual post lookup.
+   * source response, up to that limit. Video posts include a fresh `video_url`.
+   * Profile requests and individual post lookups each cost 0.18 credits ($0.0018).
    *
    * Available recent posts include photos, carousels, and videos. An unavailable
    * total profile media count is returned as `media_count: null`; an unavailable
@@ -125,7 +124,7 @@ export class Instagram extends APIResource {
    * location, or music do not invalidate usable profile content. Treat missing
    * optional metadata as unknown rather than proof of its absence.
    *
-   * **Pricing**: 0.5 credits per profile scraped ($0.005)
+   * **Pricing**: 0.18 credits per profile scraped ($0.0018)
    *
    * @example
    * ```ts

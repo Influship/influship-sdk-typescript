@@ -19,7 +19,7 @@ export class Youtube extends APIResource {
    * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
    * are not charged for `503` responses.
    *
-   * **Pricing**: 0.5 credits per channel scraped ($0.005)
+   * **Pricing**: 0.18 credits per channel scraped ($0.0018)
    *
    * @example
    * ```ts
@@ -52,7 +52,7 @@ export class Youtube extends APIResource {
    * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
    * are not charged for `503` responses.
    *
-   * **Pricing**: 0.5 credits per transcript fetched ($0.005)
+   * **Pricing**: 0.18 credits per transcript fetched ($0.0018)
    *
    * @example
    * ```ts
@@ -85,7 +85,7 @@ export class Youtube extends APIResource {
    * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
    * are not charged for `503` responses.
    *
-   * **Pricing**: 0.5 credits per transcript ($0.005)
+   * **Pricing**: 0.18 credits per transcript ($0.0018)
    *
    * @example
    * ```ts
@@ -111,7 +111,7 @@ export class Youtube extends APIResource {
    * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
    * are not charged for `503` responses.
    *
-   * **Pricing**: 0.5 credits per video fetched ($0.005)
+   * **Pricing**: 0.18 credits per video fetched ($0.0018)
    *
    * @example
    * ```ts
@@ -135,7 +135,7 @@ export class Youtube extends APIResource {
    * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
    * are not charged for `503` responses.
    *
-   * **Pricing**: 0.5 credits per fetched page ($0.005)
+   * **Pricing**: 0.18 credits per fetched page ($0.0018)
    *
    * @example
    * ```ts
@@ -156,7 +156,7 @@ export class Youtube extends APIResource {
    * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
    * are not charged for `503` responses.
    *
-   * **Pricing**: 0.5 credits per request ($0.005)
+   * **Pricing**: 0.18 credits per request ($0.0018)
    *
    * @example
    * ```ts

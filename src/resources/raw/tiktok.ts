@@ -19,7 +19,7 @@ export class Tiktok extends APIResource {
    * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
    * are not charged for `503` responses.
    *
-   * **Pricing**: 0.2 credits per sound lookup ($0.002)
+   * **Pricing**: 0.18 credits per sound lookup ($0.0018)
    *
    * @example
    * ```ts
@@ -41,7 +41,7 @@ export class Tiktok extends APIResource {
    * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
    * are not charged for `503` responses.
    *
-   * **Pricing**: 0.2 credits per profile scraped ($0.002)
+   * **Pricing**: 0.18 credits per profile scraped ($0.0018)
    *
    * @example
    * ```ts
@@ -64,7 +64,7 @@ export class Tiktok extends APIResource {
    * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
    * are not charged for `503` responses.
    *
-   * **Pricing**: 0.2 credits per video scraped ($0.002)
+   * **Pricing**: 0.18 credits per video scraped ($0.0018)
    *
    * @example
    * ```ts
@@ -87,7 +87,7 @@ export class Tiktok extends APIResource {
    * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
    * are not charged for `503` responses.
    *
-   * **Pricing**: 0.2 credits per successful caption response ($0.002)
+   * **Pricing**: 0.18 credits per successful caption response ($0.0018)
    *
    * @example
    * ```ts
@@ -132,10 +132,10 @@ export class Tiktok extends APIResource {
 
   /**
    * Process up to 10 video URLs with ordered per-item results. Choose auto (default,
-   * $0.025 per item) or captions ($0.002 per item, never generates). Account credits
-   * charge successful items only. Premium payments quote all requested items and are
-   * nonrefundable once settled, including partial or failed items in a completed
-   * batch.
+   * $0.025 per item) or captions ($0.0018 per item, never generates). Account
+   * credits charge successful items only. Premium payments quote all requested items
+   * and are nonrefundable once settled, including partial or failed items in a
+   * completed batch.
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
@@ -160,7 +160,7 @@ export class Tiktok extends APIResource {
   /**
    * Fetch up to 20 video URLs with ordered per-item results. Duplicate entries
    * remain distinct requested items. Account credits charge successful items only at
-   * $0.002 each. Premium payments quote all requested items and are nonrefundable
+   * $0.0018 each. Premium payments quote all requested items and are nonrefundable
    * once settled, including partial or failed items in a completed batch.
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
@@ -188,7 +188,7 @@ export class Tiktok extends APIResource {
    * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
    * are not charged for `503` responses.
    *
-   * **Pricing**: 0.2 credits per reply page scraped ($0.002)
+   * **Pricing**: 0.18 credits per reply page scraped ($0.0018)
    *
    * @example
    * ```ts
@@ -218,7 +218,7 @@ export class Tiktok extends APIResource {
    * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
    * are not charged for `503` responses.
    *
-   * **Pricing**: 0.2 credits per hashtag video page ($0.002)
+   * **Pricing**: 0.18 credits per hashtag video page ($0.0018)
    *
    * @example
    * ```ts
@@ -245,7 +245,7 @@ export class Tiktok extends APIResource {
    * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
    * are not charged for `503` responses.
    *
-   * **Pricing**: 0.2 credits per music video page ($0.002)
+   * **Pricing**: 0.18 credits per music video page ($0.0018)
    *
    * @example
    * ```ts
@@ -270,7 +270,7 @@ export class Tiktok extends APIResource {
    * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
    * are not charged for `503` responses.
    *
-   * **Pricing**: 0.2 credits per video page scraped ($0.002)
+   * **Pricing**: 0.18 credits per video page scraped ($0.0018)
    *
    * @example
    * ```ts
@@ -295,7 +295,7 @@ export class Tiktok extends APIResource {
    * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
    * are not charged for `503` responses.
    *
-   * **Pricing**: 0.2 credits per comment page scraped ($0.002)
+   * **Pricing**: 0.18 credits per comment page scraped ($0.0018)
    *
    * @example
    * ```ts
@@ -321,7 +321,7 @@ export class Tiktok extends APIResource {
    * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
    * are not charged for `503` responses.
    *
-   * **Pricing**: 0.2 credits per user search page ($0.002)
+   * **Pricing**: 0.18 credits per user search page ($0.0018)
    *
    * @example
    * ```ts
@@ -348,7 +348,7 @@ export class Tiktok extends APIResource {
    * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
    * are not charged for `503` responses.
    *
-   * **Pricing**: 0.2 credits per video search page ($0.002)
+   * **Pricing**: 0.18 credits per video search page ($0.0018)
    *
    * @example
    * ```ts
