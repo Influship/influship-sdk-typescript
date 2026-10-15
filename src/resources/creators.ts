@@ -392,6 +392,15 @@ export namespace CreatorMatchResponse {
        * Match score (0-1)
        */
       score: number;
+
+      /**
+       * Present and `true` when this creator could not be analyzed for this request. The
+       * result is a placeholder: `score` is 0 and `decision` is `neutral` (score bands
+       * do not apply), and it is not charged API credits. x402 payments are priced per
+       * requested creator before scoring, so they are not refunded. Retry the request to
+       * get a real decision. Omitted for analyzed creators.
+       */
+      analysis_unavailable?: boolean;
     }
 
     export namespace Match {
@@ -425,6 +434,12 @@ export namespace CreatorMatchResponse {
          * ID of the source post, if applicable
          */
         source_post_id?: string;
+
+        /**
+         * Public link to the source post identified by `source_post_id`, when one is
+         * available.
+         */
+        source_post_url?: string;
       }
     }
   }
