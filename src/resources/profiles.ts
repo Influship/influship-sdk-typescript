@@ -116,9 +116,9 @@ export interface ProfileMetrics {
   avg_views_recent: number | null;
 
   /**
-   * Engagement rate as a percentage (e.g. 3.5 means 3.5%)
+   * Engagement rate as a percentage, null if unknown (e.g. 3.5 means 3.5%)
    */
-  engagement_rate: number;
+  engagement_rate: number | null;
 
   /**
    * Follower count
