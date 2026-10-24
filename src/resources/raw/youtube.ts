@@ -592,17 +592,17 @@ export namespace YoutubeSearchResponse {
       /**
        * Channel ID
        */
-      channel_id: string;
+      channel_id: string | null;
 
       /**
        * Channel name
        */
-      channel_name: string;
+      channel_name: string | null;
 
       /**
        * Whether channel is verified
        */
-      channel_verified: boolean;
+      channel_verified: boolean | null;
 
       /**
        * Video description snippet

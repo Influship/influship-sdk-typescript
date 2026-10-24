@@ -216,7 +216,10 @@ export namespace InstagramSinglePostResponse {
 
     is_video: boolean;
 
-    like_count: number;
+    /**
+     * Observed likes, or null when hidden.
+     */
+    like_count: number | null;
 
     post_type: 'image' | 'video' | 'carousel';
 
@@ -392,7 +395,10 @@ export namespace InstagramTranscriptResponse {
 
     is_video: boolean;
 
-    like_count: number;
+    /**
+     * Observed likes, or null when hidden.
+     */
+    like_count: number | null;
 
     post_type: 'image' | 'video' | 'carousel';
 
@@ -597,7 +603,10 @@ export namespace InstagramGetProfileResponse {
 
     category_name: string | null;
 
-    engagement_rate: number;
+    /**
+     * Observed engagement rate, or null without a measurable sample.
+     */
+    engagement_rate: number | null;
 
     external_url: string | null;
 
@@ -654,7 +663,10 @@ export namespace InstagramGetProfileResponse {
 
       is_video: boolean;
 
-      like_count: number;
+      /**
+       * Observed likes, or null when hidden.
+       */
+      like_count: number | null;
 
       post_type: 'image' | 'video' | 'carousel';
 

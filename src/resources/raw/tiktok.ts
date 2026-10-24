@@ -392,9 +392,15 @@ export interface Profile {
 
   external_url: string | null;
 
-  follower_count: number;
+  /**
+   * Observed count; null when unavailable or invalid
+   */
+  follower_count: number | null;
 
-  following_count: number;
+  /**
+   * Observed count; null when unavailable or invalid
+   */
+  following_count: number | null;
 
   is_business: boolean;
 
@@ -402,7 +408,10 @@ export interface Profile {
 
   is_verified: boolean;
 
-  like_count: number;
+  /**
+   * Observed count; null when unavailable or invalid
+   */
+  like_count: number | null;
 
   profile_url: string;
 
@@ -412,7 +421,10 @@ export interface Profile {
 
   username: string;
 
-  video_count: number;
+  /**
+   * Observed count; null when unavailable or invalid
+   */
+  video_count: number | null;
 }
 
 export interface Transcript {
@@ -458,7 +470,10 @@ export interface TranscriptBatchSuccess {
 export interface Video {
   author: Video.Author;
 
-  comment_count: number;
+  /**
+   * Observed count; null when unavailable or invalid
+   */
+  comment_count: number | null;
 
   created_at: string | null;
 
@@ -474,15 +489,24 @@ export interface Video {
 
   is_pinned: boolean;
 
-  like_count: number;
+  /**
+   * Observed count; null when unavailable or invalid
+   */
+  like_count: number | null;
 
   media_type: 'video' | 'slideshow';
 
   music: Video.Music | null;
 
-  save_count: number;
+  /**
+   * Observed count; null when unavailable or invalid
+   */
+  save_count: number | null;
 
-  share_count: number;
+  /**
+   * Observed count; null when unavailable or invalid
+   */
+  share_count: number | null;
 
   thumbnail_url: string | null;
 
@@ -492,7 +516,10 @@ export interface Video {
 
   video_url: string | null;
 
-  view_count: number;
+  /**
+   * Observed count; null when unavailable or invalid
+   */
+  view_count: number | null;
 }
 
 export namespace Video {
@@ -687,9 +714,15 @@ export namespace TiktokListCommentRepliesResponse {
 
       is_pinned: boolean;
 
-      like_count: number;
+      /**
+       * Observed count; null when unavailable or invalid
+       */
+      like_count: number | null;
 
-      reply_count: number;
+      /**
+       * Observed count; null when unavailable or invalid
+       */
+      reply_count: number | null;
 
       text: string;
 
@@ -795,9 +828,15 @@ export namespace TiktokListVideoCommentsResponse {
 
       is_pinned: boolean;
 
-      like_count: number;
+      /**
+       * Observed count; null when unavailable or invalid
+       */
+      like_count: number | null;
 
-      reply_count: number;
+      /**
+       * Observed count; null when unavailable or invalid
+       */
+      reply_count: number | null;
 
       text: string;
 
