@@ -34,8 +34,10 @@ export class Instagram extends APIResource {
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
-   * are not charged for `503` responses.
+   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
+   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
+   * already be settled before a later service error; retain its payment receipt and
+   * do not assume a `503` reverses that payment.
    *
    * **Pricing**: 0.18 credits per post scraped ($0.0018)
    *
@@ -65,8 +67,10 @@ export class Instagram extends APIResource {
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
-   * are not charged for `503` responses.
+   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
+   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
+   * already be settled before a later service error; retain its payment receipt and
+   * do not assume a `503` reverses that payment.
    *
    * **Pricing**: 0.18 credits per post scraped ($0.0018)
    *
@@ -116,8 +120,10 @@ export class Instagram extends APIResource {
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
-   * are not charged for `503` responses.
+   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
+   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
+   * already be settled before a later service error; retain its payment receipt and
+   * do not assume a `503` reverses that payment.
    *
    * Incomplete required identity, engagement, or selected media produces an
    * acquisition error. Missing optional bio links, pronouns, captions, tags,
@@ -147,8 +153,10 @@ export class Instagram extends APIResource {
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
-   * are not charged for `503` responses.
+   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
+   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
+   * already be settled before a later service error; retain its payment receipt and
+   * do not assume a `503` reverses that payment.
    *
    * **Pricing**: 5 credits per transcript ($0.05)
    *
@@ -178,8 +186,10 @@ export class Instagram extends APIResource {
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
-   * are not charged for `503` responses.
+   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
+   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
+   * already be settled before a later service error; retain its payment receipt and
+   * do not assume a `503` reverses that payment.
    *
    * **Pricing**: 5 credits per transcript ($0.05)
    *

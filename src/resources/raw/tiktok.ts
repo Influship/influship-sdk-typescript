@@ -16,8 +16,10 @@ export class Tiktok extends APIResource {
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
-   * are not charged for `503` responses.
+   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
+   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
+   * already be settled before a later service error; retain its payment receipt and
+   * do not assume a `503` reverses that payment.
    *
    * **Pricing**: 0.18 credits per sound lookup ($0.0018)
    *
@@ -38,8 +40,10 @@ export class Tiktok extends APIResource {
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
-   * are not charged for `503` responses.
+   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
+   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
+   * already be settled before a later service error; retain its payment receipt and
+   * do not assume a `503` reverses that payment.
    *
    * **Pricing**: 0.18 credits per profile scraped ($0.0018)
    *
@@ -61,8 +65,10 @@ export class Tiktok extends APIResource {
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
-   * are not charged for `503` responses.
+   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
+   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
+   * already be settled before a later service error; retain its payment receipt and
+   * do not assume a `503` reverses that payment.
    *
    * **Pricing**: 0.18 credits per video scraped ($0.0018)
    *
@@ -84,8 +90,10 @@ export class Tiktok extends APIResource {
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
-   * are not charged for `503` responses.
+   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
+   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
+   * already be settled before a later service error; retain its payment receipt and
+   * do not assume a `503` reverses that payment.
    *
    * **Pricing**: 0.18 credits per successful caption response ($0.0018)
    *
@@ -109,8 +117,10 @@ export class Tiktok extends APIResource {
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
-   * are not charged for `503` responses.
+   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
+   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
+   * already be settled before a later service error; retain its payment receipt and
+   * do not assume a `503` reverses that payment.
    *
    * **Pricing**: 2.5 credits per transcript ($0.025)
    *
@@ -139,8 +149,10 @@ export class Tiktok extends APIResource {
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
-   * are not charged for `503` responses.
+   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
+   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
+   * already be settled before a later service error; retain its payment receipt and
+   * do not assume a `503` reverses that payment.
    *
    * @example
    * ```ts
@@ -165,8 +177,10 @@ export class Tiktok extends APIResource {
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
-   * are not charged for `503` responses.
+   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
+   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
+   * already be settled before a later service error; retain its payment receipt and
+   * do not assume a `503` reverses that payment.
    *
    * @example
    * ```ts
@@ -185,8 +199,10 @@ export class Tiktok extends APIResource {
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
-   * are not charged for `503` responses.
+   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
+   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
+   * already be settled before a later service error; retain its payment receipt and
+   * do not assume a `503` reverses that payment.
    *
    * **Pricing**: 0.18 credits per reply page scraped ($0.0018)
    *
@@ -215,8 +231,10 @@ export class Tiktok extends APIResource {
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
-   * are not charged for `503` responses.
+   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
+   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
+   * already be settled before a later service error; retain its payment receipt and
+   * do not assume a `503` reverses that payment.
    *
    * **Pricing**: 0.18 credits per hashtag video page ($0.0018)
    *
@@ -242,8 +260,10 @@ export class Tiktok extends APIResource {
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
-   * are not charged for `503` responses.
+   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
+   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
+   * already be settled before a later service error; retain its payment receipt and
+   * do not assume a `503` reverses that payment.
    *
    * **Pricing**: 0.18 credits per music video page ($0.0018)
    *
@@ -267,8 +287,10 @@ export class Tiktok extends APIResource {
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
-   * are not charged for `503` responses.
+   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
+   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
+   * already be settled before a later service error; retain its payment receipt and
+   * do not assume a `503` reverses that payment.
    *
    * **Pricing**: 0.18 credits per video page scraped ($0.0018)
    *
@@ -292,8 +314,10 @@ export class Tiktok extends APIResource {
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
-   * are not charged for `503` responses.
+   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
+   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
+   * already be settled before a later service error; retain its payment receipt and
+   * do not assume a `503` reverses that payment.
    *
    * **Pricing**: 0.18 credits per comment page scraped ($0.0018)
    *
@@ -318,8 +342,10 @@ export class Tiktok extends APIResource {
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
-   * are not charged for `503` responses.
+   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
+   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
+   * already be settled before a later service error; retain its payment receipt and
+   * do not assume a `503` reverses that payment.
    *
    * **Pricing**: 0.18 credits per user search page ($0.0018)
    *
@@ -345,8 +371,10 @@ export class Tiktok extends APIResource {
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
-   * are not charged for `503` responses.
+   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
+   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
+   * already be settled before a later service error; retain its payment receipt and
+   * do not assume a `503` reverses that payment.
    *
    * **Pricing**: 0.18 credits per video search page ($0.0018)
    *

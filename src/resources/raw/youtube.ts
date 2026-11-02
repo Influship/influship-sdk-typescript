@@ -16,8 +16,10 @@ export class Youtube extends APIResource {
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
-   * are not charged for `503` responses.
+   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
+   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
+   * already be settled before a later service error; retain its payment receipt and
+   * do not assume a `503` reverses that payment.
    *
    * **Pricing**: 0.18 credits per channel scraped ($0.0018)
    *
@@ -49,8 +51,10 @@ export class Youtube extends APIResource {
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
-   * are not charged for `503` responses.
+   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
+   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
+   * already be settled before a later service error; retain its payment receipt and
+   * do not assume a `503` reverses that payment.
    *
    * **Pricing**: 0.18 credits per transcript fetched ($0.0018)
    *
@@ -82,8 +86,10 @@ export class Youtube extends APIResource {
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
-   * are not charged for `503` responses.
+   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
+   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
+   * already be settled before a later service error; retain its payment receipt and
+   * do not assume a `503` reverses that payment.
    *
    * **Pricing**: 0.18 credits per transcript ($0.0018)
    *
@@ -108,8 +114,10 @@ export class Youtube extends APIResource {
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
-   * are not charged for `503` responses.
+   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
+   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
+   * already be settled before a later service error; retain its payment receipt and
+   * do not assume a `503` reverses that payment.
    *
    * **Pricing**: 0.18 credits per video fetched ($0.0018)
    *
@@ -130,10 +138,17 @@ export class Youtube extends APIResource {
    * Each request fetches one page. Pass `next_cursor` back as `cursor` to fetch and
    * bill the next page.
    *
+   * Only a successful response with `next_cursor: null` marks completion. Preserve
+   * collected results on failure. Stop automatic retries for
+   * `502 upstream_contract_broken`; use bounded backoff with the same cursor for
+   * temporary `503` pagination failures.
+   *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
-   * are not charged for `503` responses.
+   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
+   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
+   * already be settled before a later service error; retain its payment receipt and
+   * do not assume a `503` reverses that payment.
    *
    * **Pricing**: 0.18 credits per fetched page ($0.0018)
    *
@@ -153,8 +168,10 @@ export class Youtube extends APIResource {
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff; you
-   * are not charged for `503` responses.
+   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
+   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
+   * already be settled before a later service error; retain its payment receipt and
+   * do not assume a `503` reverses that payment.
    *
    * **Pricing**: 0.18 credits per request ($0.0018)
    *
@@ -785,7 +802,9 @@ export interface YoutubeSearchParams {
   country_code?: string;
 
   /**
-   * Opaque cursor from next_cursor to fetch the next result page
+   * Opaque cursor from next_cursor. Pass unchanged with the original query and
+   * filters. Invalid or expired cursors return 400; temporary pagination
+   * unavailability returns 503.
    */
   cursor?: string;
 
