@@ -138,10 +138,10 @@ export class Youtube extends APIResource {
    * Each request fetches one page. Pass `next_cursor` back as `cursor` to fetch and
    * bill the next page.
    *
-   * Only a successful response with `next_cursor: null` marks completion. Preserve
-   * collected results on failure. Stop automatic retries for
-   * `502 upstream_contract_broken`; use bounded backoff with the same cursor for
-   * temporary `503` pagination failures.
+   * Only a successful response with `next_cursor: null` marks completion. Invalid
+   * result pages return `502 upstream_contract_broken`. Preserve collected results
+   * on failure. Stop automatic retries for `502 upstream_contract_broken`; use
+   * bounded backoff with the same cursor for temporary `503` pagination failures.
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
