@@ -273,6 +273,10 @@ export namespace InstagramSinglePostResponse {
 
     product_mentions?: Array<Post.ProductMention>;
 
+    save_count?: number;
+
+    share_count?: number;
+
     sponsor_usernames?: Array<string>;
 
     tagged_usernames?: Array<string>;
@@ -451,6 +455,10 @@ export namespace InstagramTranscriptResponse {
     owner_username?: string;
 
     product_mentions?: Array<Post.ProductMention>;
+
+    save_count?: number;
+
+    share_count?: number;
 
     sponsor_usernames?: Array<string>;
 
@@ -719,6 +727,10 @@ export namespace InstagramGetProfileResponse {
       owner_username?: string;
 
       product_mentions?: Array<Post.ProductMention>;
+
+      save_count?: number;
+
+      share_count?: number;
 
       sponsor_usernames?: Array<string>;
 
