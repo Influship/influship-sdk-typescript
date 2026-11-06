@@ -30,7 +30,9 @@ export class Creators extends APIResource {
    *
    * A creator awaiting its first successful acquisition returns HTTP 202 with only
    * its ID and `status: "pending"`. Retry after the `Retry-After` interval. Pending
-   * responses are not charged. Hidden or unavailable creators return 404.
+   * responses cost zero credits, including when using account credits. A completed
+   * HTTP 200 creator read costs 0.1 credits. Hidden or unavailable creators
+   * return 404.
    *
    * **Pricing**: 0.1 credits per request ($0.001)
    *
