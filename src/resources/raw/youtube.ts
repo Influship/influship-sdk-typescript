@@ -84,6 +84,15 @@ export class Youtube extends APIResource {
    * - Auto-generated captions
    * - Multiple language tracks
    *
+   * **Caption availability:** A `403 scraping_failed` response with
+   * `error.details.upstream_error: content_unavailable` means YouTube did not make
+   * the video available to this request; it does not confirm deletion. Do not
+   * automatically repeat that request. A scheduled video whose captions are not
+   * ready returns `503 service_unavailable` with
+   * `error.details.upstream_error: content_not_ready` and `Retry-After: 300`. Wait
+   * for that interval and keep later attempts bounded. Missing captions and private
+   * or removed videos return `404`.
+   *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
    * envelope. Honor `Retry-After` when present and retry with bounded backoff;
