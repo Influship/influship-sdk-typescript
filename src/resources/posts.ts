@@ -114,6 +114,11 @@ export interface PostListResponse {
    * Post URL
    */
   url: string;
+
+  /**
+   * Observed Instagram coauthor usernames. profile_id identifies the owning profile.
+   */
+  coauthor_usernames?: Array<string>;
 }
 
 export namespace PostListResponse {
