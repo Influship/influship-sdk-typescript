@@ -31,6 +31,11 @@ export class Posts extends APIResource {
    * Pagination uses an opaque keyset cursor. Pass `next_cursor` back with the same
    * `sort` value; cursors cannot be reused across sort orders.
    *
+   * If the service temporarily cannot read posts, it can return `503` with
+   * `service_unavailable`. Honor `Retry-After` when present and retry the same query
+   * and cursor with bounded backoff. Retrying a settled pay-per-request call
+   * requires another payment.
+   *
    * Also callable as the `get_posts` MCP tool — see
    * [the MCP server guide](/guides/mcp-server) for setup.
    *
