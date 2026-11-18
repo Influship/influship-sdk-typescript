@@ -107,6 +107,10 @@ export class Instagram extends APIResource {
    * not automatically retry this response. Neither an ambiguous empty response nor a
    * query execution error confirms that an account was deleted.
    *
+   * A private account returns `403 forbidden` with
+   * `error.details.upstream_error: profile_private`. Do not automatically retry this
+   * response; it is not charged.
+   *
    * The profile response returns an empty `posts[]` array unless
    * `include_posts=true`. When posts are included, `post_limit` accepts 1-50 and
    * defaults to 12. The array contains the recent posts available in Instagram's
