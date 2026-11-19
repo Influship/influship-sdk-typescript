@@ -772,7 +772,7 @@ export interface YoutubeGetChannelTranscriptsParams {
   include_segments?: boolean;
 
   /**
-   * Language code for transcripts
+   * Caption language code for transcripts, such as `en` or `pt-BR`
    */
   language?: string;
 
@@ -789,7 +789,8 @@ export interface YoutubeGetChannelTranscriptsParams {
 
 export interface YoutubeGetTranscriptParams {
   /**
-   * Language code or "auto" for automatic detection
+   * Caption language code, such as `en` or `pt-BR`, or `auto` for the best English
+   * track
    */
   language?: string;
 }
