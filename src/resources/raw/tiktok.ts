@@ -21,7 +21,7 @@ export class Tiktok extends APIResource {
    * already be settled before a later service error; retain its payment receipt and
    * do not assume a `503` reverses that payment.
    *
-   * **Pricing**: 0.18 credits per sound lookup ($0.0018)
+   * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
    * @example
    * ```ts
@@ -45,7 +45,7 @@ export class Tiktok extends APIResource {
    * already be settled before a later service error; retain its payment receipt and
    * do not assume a `503` reverses that payment.
    *
-   * **Pricing**: 0.18 credits per profile scraped ($0.0018)
+   * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
    * @example
    * ```ts
@@ -70,7 +70,7 @@ export class Tiktok extends APIResource {
    * already be settled before a later service error; retain its payment receipt and
    * do not assume a `503` reverses that payment.
    *
-   * **Pricing**: 0.18 credits per video scraped ($0.0018)
+   * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
    * @example
    * ```ts
@@ -95,7 +95,7 @@ export class Tiktok extends APIResource {
    * already be settled before a later service error; retain its payment receipt and
    * do not assume a `503` reverses that payment.
    *
-   * **Pricing**: 0.18 credits per successful caption response ($0.0018)
+   * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
    * @example
    * ```ts
@@ -122,7 +122,7 @@ export class Tiktok extends APIResource {
    * already be settled before a later service error; retain its payment receipt and
    * do not assume a `503` reverses that payment.
    *
-   * **Pricing**: 2.5 credits per transcript ($0.025)
+   * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
    * @example
    * ```ts
@@ -141,11 +141,11 @@ export class Tiktok extends APIResource {
   }
 
   /**
-   * Process up to 10 video URLs with ordered per-item results. Choose auto (default,
-   * $0.025 per item) or captions ($0.0018 per item, never generates). Account
-   * credits charge successful items only. Premium payments quote all requested items
-   * and are nonrefundable once settled, including partial or failed items in a
-   * completed batch.
+   * Process up to 10 video URLs with ordered per-item results. Choose auto (default)
+   * or captions (no transcript generation). API-key and OAuth billing counts
+   * successful items only. Premium payments quote all requested items and are
+   * nonrefundable once settled, including partial or failed items in a completed
+   * batch.
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
@@ -153,6 +153,8 @@ export class Tiktok extends APIResource {
    * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
    * already be settled before a later service error; retain its payment receipt and
    * do not assume a `503` reverses that payment.
+   *
+   * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
    * @example
    * ```ts
@@ -171,8 +173,8 @@ export class Tiktok extends APIResource {
 
   /**
    * Fetch up to 20 video URLs with ordered per-item results. Duplicate entries
-   * remain distinct requested items. Account credits charge successful items only at
-   * $0.0018 each. Premium payments quote all requested items and are nonrefundable
+   * remain distinct requested items. API-key and OAuth billing counts successful
+   * items only. Premium payments quote all requested items and are nonrefundable
    * once settled, including partial or failed items in a completed batch.
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
@@ -181,6 +183,8 @@ export class Tiktok extends APIResource {
    * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
    * already be settled before a later service error; retain its payment receipt and
    * do not assume a `503` reverses that payment.
+   *
+   * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
    * @example
    * ```ts
@@ -204,7 +208,7 @@ export class Tiktok extends APIResource {
    * already be settled before a later service error; retain its payment receipt and
    * do not assume a `503` reverses that payment.
    *
-   * **Pricing**: 0.18 credits per reply page scraped ($0.0018)
+   * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
    * @example
    * ```ts
@@ -236,7 +240,7 @@ export class Tiktok extends APIResource {
    * already be settled before a later service error; retain its payment receipt and
    * do not assume a `503` reverses that payment.
    *
-   * **Pricing**: 0.18 credits per hashtag video page ($0.0018)
+   * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
    * @example
    * ```ts
@@ -265,7 +269,7 @@ export class Tiktok extends APIResource {
    * already be settled before a later service error; retain its payment receipt and
    * do not assume a `503` reverses that payment.
    *
-   * **Pricing**: 0.18 credits per music video page ($0.0018)
+   * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
    * @example
    * ```ts
@@ -292,7 +296,7 @@ export class Tiktok extends APIResource {
    * already be settled before a later service error; retain its payment receipt and
    * do not assume a `503` reverses that payment.
    *
-   * **Pricing**: 0.18 credits per video page scraped ($0.0018)
+   * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
    * @example
    * ```ts
@@ -319,7 +323,7 @@ export class Tiktok extends APIResource {
    * already be settled before a later service error; retain its payment receipt and
    * do not assume a `503` reverses that payment.
    *
-   * **Pricing**: 0.18 credits per comment page scraped ($0.0018)
+   * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
    * @example
    * ```ts
@@ -347,7 +351,7 @@ export class Tiktok extends APIResource {
    * already be settled before a later service error; retain its payment receipt and
    * do not assume a `503` reverses that payment.
    *
-   * **Pricing**: 0.18 credits per user search page ($0.0018)
+   * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
    * @example
    * ```ts
@@ -376,7 +380,7 @@ export class Tiktok extends APIResource {
    * already be settled before a later service error; retain its payment receipt and
    * do not assume a `503` reverses that payment.
    *
-   * **Pricing**: 0.18 credits per video search page ($0.0018)
+   * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
    * @example
    * ```ts

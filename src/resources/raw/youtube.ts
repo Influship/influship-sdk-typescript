@@ -21,7 +21,7 @@ export class Youtube extends APIResource {
    * already be settled before a later service error; retain its payment receipt and
    * do not assume a `503` reverses that payment.
    *
-   * **Pricing**: 0.18 credits per channel scraped ($0.0018)
+   * [See pricing](https://docs.influship.com/concepts/pricing#youtube-live-data)
    *
    * @example
    * ```ts
@@ -56,7 +56,7 @@ export class Youtube extends APIResource {
    * already be settled before a later service error; retain its payment receipt and
    * do not assume a `503` reverses that payment.
    *
-   * **Pricing**: 0.18 credits per transcript fetched ($0.0018)
+   * [See pricing](https://docs.influship.com/concepts/pricing#youtube-live-data)
    *
    * @example
    * ```ts
@@ -100,7 +100,7 @@ export class Youtube extends APIResource {
    * already be settled before a later service error; retain its payment receipt and
    * do not assume a `503` reverses that payment.
    *
-   * **Pricing**: 0.18 credits per transcript ($0.0018)
+   * [See pricing](https://docs.influship.com/concepts/pricing#youtube-live-data)
    *
    * @example
    * ```ts
@@ -128,7 +128,7 @@ export class Youtube extends APIResource {
    * already be settled before a later service error; retain its payment receipt and
    * do not assume a `503` reverses that payment.
    *
-   * **Pricing**: 0.18 credits per video fetched ($0.0018)
+   * [See pricing](https://docs.influship.com/concepts/pricing#youtube-live-data)
    *
    * @example
    * ```ts
@@ -159,7 +159,7 @@ export class Youtube extends APIResource {
    * already be settled before a later service error; retain its payment receipt and
    * do not assume a `503` reverses that payment.
    *
-   * **Pricing**: 0.18 credits per fetched page ($0.0018)
+   * [See pricing](https://docs.influship.com/concepts/pricing#youtube-live-data)
    *
    * @example
    * ```ts
@@ -182,7 +182,7 @@ export class Youtube extends APIResource {
    * already be settled before a later service error; retain its payment receipt and
    * do not assume a `503` reverses that payment.
    *
-   * **Pricing**: 0.18 credits per request ($0.0018)
+   * [See pricing](https://docs.influship.com/concepts/pricing#youtube-live-data)
    *
    * @example
    * ```ts

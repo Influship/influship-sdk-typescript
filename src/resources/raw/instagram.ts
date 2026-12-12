@@ -39,7 +39,7 @@ export class Instagram extends APIResource {
    * already be settled before a later service error; retain its payment receipt and
    * do not assume a `503` reverses that payment.
    *
-   * **Pricing**: 0.18 credits per post scraped ($0.0018)
+   * [See pricing](https://docs.influship.com/concepts/pricing#instagram-live-data)
    *
    * @example
    * ```ts
@@ -63,7 +63,7 @@ export class Instagram extends APIResource {
    * advertised request price.
    *
    * Returns fresh `video_url` and `video_versions[]` per post (signed IG CDN URLs,
-   * ~24h validity). Batch up to 20 posts at 0.18 credits ($0.0018) each.
+   * ~24h validity).
    *
    * **Availability:** When live data is temporarily unavailable this endpoint
    * returns `503` with `error.code: service_unavailable` in the standard error
@@ -72,7 +72,7 @@ export class Instagram extends APIResource {
    * already be settled before a later service error; retain its payment receipt and
    * do not assume a `503` reverses that payment.
    *
-   * **Pricing**: 0.18 credits per post scraped ($0.0018)
+   * [See pricing](https://docs.influship.com/concepts/pricing#instagram-live-data)
    *
    * @example
    * ```ts
@@ -115,7 +115,6 @@ export class Instagram extends APIResource {
    * `include_posts=true`. When posts are included, `post_limit` accepts 1-50 and
    * defaults to 12. The array contains the recent posts available in Instagram's
    * source response, up to that limit. Video posts include a fresh `video_url`.
-   * Profile requests and individual post lookups each cost 0.18 credits ($0.0018).
    *
    * Available recent posts include photos, carousels, and videos. An unavailable
    * total profile media count is returned as `media_count: null`; an unavailable
@@ -134,7 +133,7 @@ export class Instagram extends APIResource {
    * location, or music do not invalidate usable profile content. Treat missing
    * optional metadata as unknown rather than proof of its absence.
    *
-   * **Pricing**: 0.18 credits per profile scraped ($0.0018)
+   * [See pricing](https://docs.influship.com/concepts/pricing#instagram-live-data)
    *
    * @example
    * ```ts
@@ -162,7 +161,7 @@ export class Instagram extends APIResource {
    * already be settled before a later service error; retain its payment receipt and
    * do not assume a `503` reverses that payment.
    *
-   * **Pricing**: 5 credits per transcript ($0.05)
+   * [See pricing](https://docs.influship.com/concepts/pricing#instagram-live-data)
    *
    * @example
    * ```ts
@@ -195,7 +194,7 @@ export class Instagram extends APIResource {
    * already be settled before a later service error; retain its payment receipt and
    * do not assume a `503` reverses that payment.
    *
-   * **Pricing**: 5 credits per transcript ($0.05)
+   * [See pricing](https://docs.influship.com/concepts/pricing#instagram-live-data)
    *
    * @example
    * ```ts
