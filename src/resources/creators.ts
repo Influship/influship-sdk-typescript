@@ -8,31 +8,19 @@ import { RequestOptions } from '../internal/request-options';
 import { path } from '../internal/utils/path';
 
 /**
- * Retrieve creator profiles and discover new creators through search, autocomplete, and lookalike matching. Creators are cross-platform entities that may have profiles on multiple social networks.
+ * Find, retrieve and score Instagram creators. A creator can have multiple linked profiles.
  */
 export class Creators extends APIResource {
   /**
-   * Retrieve a creator's profile including AI-generated summary, content themes, and
-   * optionally their linked social profiles.
+   * Get a creator's summary and content themes. Set `include=profiles` to include
+   * linked Instagram accounts and metrics. Other platforms are omitted and the list
+   * can be empty.
    *
-   * **What is a Creator?** A creator represents a person or brand. Use
-   * `include=profiles` to retrieve their linked Instagram accounts alongside the
-   * creator's summary and content themes.
+   * During [ingestion](https://docs.influship.com/guides/ingest-creators-on-demand),
+   * a free `202` response contains the ID and `status: "pending"`. Wait for
+   * `Retry-After`. Hidden or unavailable creators return `404`.
    *
-   * **Include options:**
-   *
-   * - `profiles`: Include linked accounts on supported API platforms (currently
-   *   Instagram) with metrics. Other linked platforms are omitted; the list can be
-   *   empty.
-   *
-   * Also callable as the `get_creator` MCP tool — see
-   * [the MCP server guide](/guides/mcp-server) for setup.
-   *
-   * A creator awaiting its first successful acquisition returns HTTP 202 with only
-   * its ID and `status: "pending"`. Retry after the `Retry-After` interval. Pending
-   * responses cost zero credits, including when using account credits. A completed
-   * HTTP 200 creator read costs 0.1 credits. Hidden or unavailable creators
-   * return 404.
+   * [MCP](https://docs.influship.com/guides/mcp-server#tools) · `get_creator`
    *
    * **Pricing**: 0.1 credits per request ($0.001)
    *
@@ -52,24 +40,14 @@ export class Creators extends APIResource {
   }
 
   /**
-   * Find creators by name or username as a user types. Results identify the matching
-   * field and value.
+   * Match a name, username or display name by prefix. For example, `fit` matches
+   * `fitness_coach`. Results identify the matched field and value.
    *
-   * **Matching behavior:**
+   * Set `scope` to `creator_only` for identity, `matched_platforms` for matching
+   * profiles or `all_platforms` (default) for all linked Instagram profiles.
    *
-   * - Matches against creator name, username, and display name
-   * - Results include which field matched and the matching value
-   * - Prefix matching (e.g., "fit" matches "fitness_coach")
-   *
-   * **Scope options:**
-   *
-   * - `creator_only`: Return only the creator entity
-   * - `matched_platforms`: Return only profiles that matched the query
-   * - `all_platforms`: Return all linked profiles on supported API platforms
-   *   (currently Instagram; default)
-   *
-   * Also callable as the `autocomplete_creators` MCP tool — see
-   * [the MCP server guide](/guides/mcp-server) for setup.
+   * [MCP](https://docs.influship.com/guides/mcp-server#tools) ·
+   * `autocomplete_creators`
    *
    * **Pricing**: 0.05 credits per request ($0.0005)
    *
@@ -88,28 +66,16 @@ export class Creators extends APIResource {
   }
 
   /**
-   * Find creators similar to provided seed creators using AI-powered similarity
-   * matching. Analyzes content themes, audience overlap, posting style, and
-   * engagement patterns.
+   * Find Instagram creators similar to 1–10 seeds. Pass creator IDs or Instagram
+   * usernames and optionally
+   * [weight each seed](https://docs.influship.com/concepts/lookalikes). Review the
+   * ranked similarity scores and shared traits.
    *
-   * **Use cases:**
+   * If no seed is available for matching, `404 seed_not_found` means you need a
+   * different seed.
    *
-   * - Expand campaigns with creators similar to proven performers
-   * - Find alternatives when preferred creators are unavailable
-   * - Discover emerging creators in the same niche
-   *
-   * **How it works:**
-   *
-   * 1. Provide 1-10 seed creators (by ID or platform/username)
-   * 2. Optionally weight seeds to prioritize certain creators
-   * 3. Get ranked results with similarity scores and shared traits
-   *
-   * If none of the supplied seeds is available for similarity matching, the endpoint
-   * returns `404 seed_not_found`. Choose another seed instead of retrying the same
-   * request.
-   *
-   * Also callable as the `find_lookalike_creators` MCP tool — see
-   * [the MCP server guide](/guides/mcp-server) for setup.
+   * [MCP](https://docs.influship.com/guides/mcp-server#tools) ·
+   * `find_lookalike_creators`
    *
    * **Pricing**: 1.5 credits per creator returned ($0.015)
    *
@@ -117,7 +83,15 @@ export class Creators extends APIResource {
    * ```ts
    * // Automatically fetches more pages as needed.
    * for await (const creatorLookalikeResponse of client.creators.lookalike(
-   *   { seeds: [{}] },
+   *   {
+   *     seeds: [
+   *       {
+   *         platform: 'instagram',
+   *         username: 'fitness_coach_jane',
+   *       },
+   *     ],
+   *     limit: 5,
+   *   },
    * )) {
    *   // ...
    * }
@@ -135,33 +109,26 @@ export class Creators extends APIResource {
   }
 
   /**
-   * Evaluate how well creators match a specific campaign using AI analysis. Returns
-   * a fit score (0-1), decision recommendation (good/neutral/avoid), and
-   * evidence-based explanations.
+   * Score up to 100 creators against a campaign brief and target audience. Review
+   * the 0–1 fit score, decision (`good`, `neutral` or `avoid`) and
+   * [supporting evidence](https://docs.influship.com/concepts/match-reasons#campaign-match-reasons).
    *
-   * **Use cases:**
+   * Check `analysis_unavailable` before displaying a score. Use `source_post_url`
+   * for a link when present.
    *
-   * - Vet shortlisted creators before outreach
-   * - Rank candidates for a specific campaign
-   * - Get AI-generated talking points for why a creator fits
-   *
-   * **How it works:**
-   *
-   * 1. Describe your campaign intent and target audience
-   * 2. Provide up to 100 creators to evaluate
-   * 3. Get detailed scores with explanations and evidence
-   *
-   * Also callable as the `match_creators` MCP tool — see
-   * [the MCP server guide](/guides/mcp-server) for setup.
+   * [MCP](https://docs.influship.com/guides/mcp-server#tools) · `match_creators`
    *
    * **Pricing**: 1 credit per creator scored ($0.01)
    *
    * @example
    * ```ts
    * const response = await client.creators.match({
-   *   creators: [{}, {}],
+   *   creators: [
+   *     { creator_id: '123e4567-e89b-12d3-a456-426614174000' },
+   *   ],
    *   intent: {
-   *     query: 'Promote our new plant-based protein powder',
+   *     query:
+   *       'Find home-workout educators for a resistance-band campaign',
    *   },
    * });
    * ```

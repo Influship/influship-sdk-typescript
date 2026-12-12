@@ -811,11 +811,11 @@ export class Influship {
    */
   health: API.Health = new API.Health(this);
   /**
-   * Retrieve creator profiles and discover new creators through search, autocomplete, and lookalike matching. Creators are cross-platform entities that may have profiles on multiple social networks.
+   * Find, retrieve and score Instagram creators. A creator can have multiple linked profiles.
    */
   creators: API.Creators = new API.Creators(this);
   /**
-   * AI-powered semantic search to find creators using natural language queries. Understands intent and context to match creators based on content themes, audience, and style.
+   * Find Instagram creators from a brief, reopen a search and submit feedback.
    */
   search: API.Search = new API.Search(this);
   /**

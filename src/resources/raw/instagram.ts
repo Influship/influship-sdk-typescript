@@ -12,32 +12,20 @@ import { path } from '../../internal/utils/path';
  */
 export class Instagram extends APIResource {
   /**
-   * Fetch fresh Instagram post-page data by shortcode. This raw endpoint includes
-   * rich post-page fields like coauthors, tagged users, paid partnership metadata,
-   * product mentions, music attribution, location, display resources, and video
-   * versions.
+   * Fetch one Instagram post by shortcode. Read `data.post.video_url` for the
+   * selected stream, `data.post.video_versions[]` for alternatives and
+   * `data.post.carousel_items[].video_url` for video slides.
+   * [Download media](https://docs.influship.com/guides/download-instagram-videos#single-video)
+   * before signed links expire in about 24 hours.
    *
-   * Unavailable optional captions, tags, location, music, or display variants are
-   * omitted or returned as null without invalidating usable media. Missing optional
-   * metadata does not establish that a post has no tags, location, music, or paid
-   * partnership. Required identity, engagement counts, timestamps, and media remain
-   * validated.
+   * Preserve known counts when `view_count` is missing. Optional tags, music,
+   * location, partnership and display metadata can be omitted or null.
    *
-   * Post-page fields are returned when available. An omitted `view_count` means the
-   * video view count is unavailable; preserve previously known metrics rather than
-   * substituting zero. Cached post-list responses expose their documented subset of
-   * fields.
-   *
-   * Returns fresh `video_url` (single best stream) and `video_versions[]`
-   * (multi-bitrate). These are signed Instagram CDN URLs valid for ~24h — download
-   * promptly. For carousels with embedded videos, see `carousel_items[].video_url`.
-   *
-   * **Availability:** When live data is temporarily unavailable this endpoint
-   * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
-   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
-   * already be settled before a later service error; retain its payment receipt and
-   * do not assume a `503` reverses that payment.
+   * For `503 service_unavailable`, honor `Retry-After` when present and use
+   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
+   * Check
+   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
+   * before retrying a paid call.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#instagram-live-data)
    *
@@ -53,24 +41,18 @@ export class Instagram extends APIResource {
   }
 
   /**
-   * Fetch fresh Instagram post-page data for a bounded list of shortcodes. This
-   * returns one item per requested shortcode with per-item success or error details.
-   * Transient upstream recovery is handled automatically within the request
-   * deadline.
+   * Fetch 1–20 Instagram posts by shortcode. Check each item for success or error.
+   * Download signed `video_url` and `video_versions[]` streams within about 24
+   * hours.
    *
-   * **Note:** Batch post lookup is capped at 20 shortcodes per request. API-key and
-   * OAuth calls are charged only for successful items; x402 and MPP use the
-   * advertised request price.
+   * API keys and OAuth count successful entries. x402 and MPP quote the full
+   * request.
    *
-   * Returns fresh `video_url` and `video_versions[]` per post (signed IG CDN URLs,
-   * ~24h validity).
-   *
-   * **Availability:** When live data is temporarily unavailable this endpoint
-   * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
-   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
-   * already be settled before a later service error; retain its payment receipt and
-   * do not assume a `503` reverses that payment.
+   * For `503 service_unavailable`, honor `Retry-After` when present and use
+   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
+   * Check
+   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
+   * before retrying a paid call.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#instagram-live-data)
    *
@@ -86,52 +68,25 @@ export class Instagram extends APIResource {
   }
 
   /**
-   * Retrieve Instagram profile details, follower counts, bio, and recent activity.
+   * Fetch a public Instagram profile. By default, `data.posts` is empty. Set
+   * `include_posts=true` for recent photos, carousels and videos. `post_limit`
+   * accepts 1–50 and defaults to 12.
    *
-   * **Use this endpoint to:**
+   * `data.media_count` is the profile total or `null` when unknown. A missing
+   * `view_count` means views are unavailable.
+   * [Check optional fields and media URLs](https://docs.influship.com/guides/download-instagram-videos#profile-counts-and-omitted-fields)
+   * before saving results.
    *
-   * - Research a known Instagram account
-   * - Retrieve profile metrics and recent posts
-   * - Review a profile before a campaign
+   * Keep previous data if a complete profile or selected post is unavailable. Stop
+   * automatic retries for a private account (`403 forbidden` with `profile_private`)
+   * or invalid source data (`502 upstream_contract_broken`). Neither confirms
+   * deletion.
    *
-   * For creator summaries and campaign research, use
-   * [profile lookup](/api-reference/profiles/get-profile-by-platform-and-username).
-   * See [data freshness](/guides/data-freshness) to choose the data you need.
-   *
-   * If a complete requested profile cannot be recovered within the request deadline,
-   * this endpoint returns `503` with `service_unavailable`. Preserve any cached
-   * profile and retry with bounded backoff; an unavailable source response is not
-   * evidence of an empty or inactive profile.
-   *
-   * A changed or invalid source response returns `502 upstream_contract_broken`. Do
-   * not automatically retry this response. Neither an ambiguous empty response nor a
-   * query execution error confirms that an account was deleted.
-   *
-   * A private account returns `403 forbidden` with
-   * `error.details.upstream_error: profile_private`. Do not automatically retry this
-   * response; it is not charged.
-   *
-   * The profile response returns an empty `posts[]` array unless
-   * `include_posts=true`. When posts are included, `post_limit` accepts 1-50 and
-   * defaults to 12. The array contains the recent posts available in Instagram's
-   * source response, up to that limit. Video posts include a fresh `video_url`.
-   *
-   * Available recent posts include photos, carousels, and videos. An unavailable
-   * total profile media count is returned as `media_count: null`; an unavailable
-   * video view count is omitted. Preserve previously known metrics rather than
-   * substituting zero. `posts.length` counts this response, not the profile total.
-   *
-   * **Availability:** When live data is temporarily unavailable this endpoint
-   * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
-   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
-   * already be settled before a later service error; retain its payment receipt and
-   * do not assume a `503` reverses that payment.
-   *
-   * Incomplete required identity, engagement, or selected media produces an
-   * acquisition error. Missing optional bio links, pronouns, captions, tags,
-   * location, or music do not invalidate usable profile content. Treat missing
-   * optional metadata as unknown rather than proof of its absence.
+   * For `503 service_unavailable`, honor `Retry-After` when present and use
+   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
+   * Check
+   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
+   * before retrying a paid call.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#instagram-live-data)
    *
@@ -151,15 +106,15 @@ export class Instagram extends APIResource {
   }
 
   /**
-   * Transcribe an Instagram video post by shortcode and return the raw post-page
-   * data used for transcription.
+   * Transcribe an Instagram video by shortcode. Read `data.full_text` for the text.
+   * A reused transcript can omit `data.post`. Fetch the post separately for current
+   * stats or media URLs.
    *
-   * **Availability:** When live data is temporarily unavailable this endpoint
-   * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
-   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
-   * already be settled before a later service error; retain its payment receipt and
-   * do not assume a `503` reverses that payment.
+   * For `503 service_unavailable`, honor `Retry-After` when present and use
+   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
+   * Check
+   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
+   * before retrying a paid call.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#instagram-live-data)
    *
@@ -179,20 +134,17 @@ export class Instagram extends APIResource {
   }
 
   /**
-   * Transcribe a bounded list of Instagram video posts by shortcode and return one
-   * item per requested shortcode with per-item success or error details. Successful
-   * items include the raw post-page data used for transcription.
+   * Transcribe 1–10 Instagram videos by shortcode. Inspect each item for success or
+   * error. A reused transcript can omit post metadata.
    *
-   * **Note:** Batch transcription is capped at 10 shortcodes per request. API-key
-   * and OAuth calls are charged only for successful items; x402 and MPP use the
-   * advertised request price.
+   * API keys and OAuth count successful transcripts. x402 and MPP quote the full
+   * request.
    *
-   * **Availability:** When live data is temporarily unavailable this endpoint
-   * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
-   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
-   * already be settled before a later service error; retain its payment receipt and
-   * do not assume a `503` reverses that payment.
+   * For `503 service_unavailable`, honor `Retry-After` when present and use
+   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
+   * Check
+   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
+   * before retrying a paid call.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#instagram-live-data)
    *

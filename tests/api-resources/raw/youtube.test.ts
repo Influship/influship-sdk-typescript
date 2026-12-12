@@ -99,7 +99,7 @@ describe('resource youtube', () => {
 
   // Mock server tests are disabled
   test.skip('search: only required params', async () => {
-    const responsePromise = client.raw.youtube.search({ q: 'fitness workout' });
+    const responsePromise = client.raw.youtube.search({ q: 'mini documentary urban planning' });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -112,7 +112,7 @@ describe('resource youtube', () => {
   // Mock server tests are disabled
   test.skip('search: required and optional params', async () => {
     const response = await client.raw.youtube.search({
-      q: 'fitness workout',
+      q: 'mini documentary urban planning',
       content_type: 'videos',
       country_code: 'US',
       cursor: 'x',
@@ -126,7 +126,7 @@ describe('resource youtube', () => {
 
   // Mock server tests are disabled
   test.skip('typeahead: only required params', async () => {
-    const responsePromise = client.raw.youtube.typeahead({ q: 'x' });
+    const responsePromise = client.raw.youtube.typeahead({ q: 'urban plan' });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -139,7 +139,7 @@ describe('resource youtube', () => {
   // Mock server tests are disabled
   test.skip('typeahead: required and optional params', async () => {
     const response = await client.raw.youtube.typeahead({
-      q: 'x',
+      q: 'urban plan',
       country_code: 'xx',
       language_code: 'xx',
     });

@@ -11,22 +11,21 @@ import { path } from '../../internal/utils/path';
  */
 export class Tiktok extends APIResource {
   /**
-   * Fetch metadata for a TikTok sound clip by music_id. Unknown fields are null.
-   * Audio and cover URLs are temporary upstream links, not durable downloads.
+   * Fetch a sound by its TikTok clip ID. Unknown fields are null. Download audio and
+   * cover URLs promptly.
    *
-   * **Availability:** When live data is temporarily unavailable this endpoint
-   * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
-   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
-   * already be settled before a later service error; retain its payment receipt and
-   * do not assume a `503` reverses that payment.
+   * For `503 service_unavailable`, honor `Retry-After` when present and use
+   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
+   * Check
+   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
+   * before retrying a paid call.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
    * @example
    * ```ts
    * const response = await client.raw.tiktok.getMusic({
-   *   music_id: '496',
+   *   music_id: '7517114944362499342',
    * });
    * ```
    */
@@ -38,12 +37,11 @@ export class Tiktok extends APIResource {
    * Fetch a normalized TikTok profile with current identity, biography,
    * verification, and audience metrics.
    *
-   * **Availability:** When live data is temporarily unavailable this endpoint
-   * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
-   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
-   * already be settled before a later service error; retain its payment receipt and
-   * do not assume a `503` reverses that payment.
+   * For `503 service_unavailable`, honor `Retry-After` when present and use
+   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
+   * Check
+   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
+   * before retrying a paid call.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
@@ -59,16 +57,14 @@ export class Tiktok extends APIResource {
   }
 
   /**
-   * Fetch normalized details and current engagement metrics for a TikTok video URL.
-   * Malformed URL inputs return HTTP 400; correct the input before retrying. Signed
-   * media URLs are temporary and should be downloaded promptly.
+   * Fetch a TikTok video and its engagement metrics. Correct invalid URLs on
+   * HTTP 400. Download signed media promptly.
    *
-   * **Availability:** When live data is temporarily unavailable this endpoint
-   * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
-   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
-   * already be settled before a later service error; retain its payment receipt and
-   * do not assume a `503` reverses that payment.
+   * For `503 service_unavailable`, honor `Retry-After` when present and use
+   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
+   * Check
+   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
+   * before retrying a paid call.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
@@ -84,23 +80,22 @@ export class Tiktok extends APIResource {
   }
 
   /**
-   * Return available TikTok captions without generating a transcript. Returns
-   * transcript_not_available when captions are unavailable. Successful cached
-   * results are charged at the ordinary rate.
+   * Read existing captions without generating a transcript. Missing captions return
+   * `transcript_not_available`. Successful cached results are charged at the
+   * ordinary rate.
    *
-   * **Availability:** When live data is temporarily unavailable this endpoint
-   * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
-   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
-   * already be settled before a later service error; retain its payment receipt and
-   * do not assume a `503` reverses that payment.
+   * For `503 service_unavailable`, honor `Retry-After` when present and use
+   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
+   * Check
+   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
+   * before retrying a paid call.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
    * @example
    * ```ts
    * const response = await client.raw.tiktok.getVideoCaptions({
-   *   url: 'https://example.com',
+   *   url: 'https://www.tiktok.com/@creator/video/7517114944362499342',
    * });
    * ```
    */
@@ -115,12 +110,11 @@ export class Tiktok extends APIResource {
    * Fetch or generate a normalized TikTok transcript with plain text and timestamped
    * segments. The detected-language transcript is reused on later requests.
    *
-   * **Availability:** When live data is temporarily unavailable this endpoint
-   * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
-   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
-   * already be settled before a later service error; retain its payment receipt and
-   * do not assume a `503` reverses that payment.
+   * For `503 service_unavailable`, honor `Retry-After` when present and use
+   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
+   * Check
+   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
+   * before retrying a paid call.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
@@ -141,18 +135,16 @@ export class Tiktok extends APIResource {
   }
 
   /**
-   * Process up to 10 video URLs with ordered per-item results. Choose auto (default)
-   * or captions (no transcript generation). API-key and OAuth billing counts
-   * successful items only. Premium payments quote all requested items and are
-   * nonrefundable once settled, including partial or failed items in a completed
-   * batch.
+   * Process up to 10 video URLs with ordered per-item results. Choose `auto`
+   * (default) or `captions` (existing captions only). API-key and OAuth billing
+   * counts successful items only. x402 and MPP quote all requested items. Settled
+   * payments are final, even if all items fail.
    *
-   * **Availability:** When live data is temporarily unavailable this endpoint
-   * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
-   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
-   * already be settled before a later service error; retain its payment receipt and
-   * do not assume a `503` reverses that payment.
+   * For `503 service_unavailable`, honor `Retry-After` when present and use
+   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
+   * Check
+   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
+   * before retrying a paid call.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
@@ -160,7 +152,10 @@ export class Tiktok extends APIResource {
    * ```ts
    * const response =
    *   await client.raw.tiktok.getVideoTranscripts({
-   *     urls: ['https://example.com'],
+   *     urls: [
+   *       'https://www.tiktok.com/@creator/video/7517114944362499342',
+   *     ],
+   *     mode: 'captions',
    *   });
    * ```
    */
@@ -174,22 +169,23 @@ export class Tiktok extends APIResource {
   /**
    * Fetch up to 20 video URLs with ordered per-item results. Duplicate entries
    * remain distinct requested items. API-key and OAuth billing counts successful
-   * items only. Premium payments quote all requested items and are nonrefundable
-   * once settled, including partial or failed items in a completed batch.
+   * items only. x402 and MPP quote all requested items. Settled payments are final,
+   * even if all items fail.
    *
-   * **Availability:** When live data is temporarily unavailable this endpoint
-   * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
-   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
-   * already be settled before a later service error; retain its payment receipt and
-   * do not assume a `503` reverses that payment.
+   * For `503 service_unavailable`, honor `Retry-After` when present and use
+   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
+   * Check
+   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
+   * before retrying a paid call.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
    * @example
    * ```ts
    * const response = await client.raw.tiktok.getVideos({
-   *   urls: ['https://example.com'],
+   *   urls: [
+   *     'https://www.tiktok.com/@creator/video/7517114944362499342',
+   *   ],
    * });
    * ```
    */
@@ -198,15 +194,14 @@ export class Tiktok extends APIResource {
   }
 
   /**
-   * Fetch one cursor-paginated page of replies to a numeric parent comment ID. Keep
-   * the same video URL and parent comment ID when continuing with next_cursor.
+   * Fetch one cursor-paginated page of replies to a numeric parent comment ID. Use
+   * the same video URL and comment ID with `data.next_cursor`.
    *
-   * **Availability:** When live data is temporarily unavailable this endpoint
-   * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
-   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
-   * already be settled before a later service error; retain its payment receipt and
-   * do not assume a `503` reverses that payment.
+   * For `503 service_unavailable`, honor `Retry-After` when present and use
+   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
+   * Check
+   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
+   * before retrying a paid call.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
@@ -228,24 +223,23 @@ export class Tiktok extends APIResource {
   }
 
   /**
-   * Fetch one page of videos under a hashtag, supplied without #. Continue with
-   * next_cursor and the same hashtag; cursors are opaque. Duplicate results are
+   * Fetch one page of videos under a hashtag, supplied without #. Pass
+   * `data.next_cursor` unchanged with the same hashtag. Duplicate results are
    * preserved. Each successful page, including an empty page, is charged once. Media
    * links are temporary.
    *
-   * **Availability:** When live data is temporarily unavailable this endpoint
-   * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
-   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
-   * already be settled before a later service error; retain its payment receipt and
-   * do not assume a `503` reverses that payment.
+   * For `503 service_unavailable`, honor `Retry-After` when present and use
+   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
+   * Check
+   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
+   * before retrying a paid call.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
    * @example
    * ```ts
    * const response = await client.raw.tiktok.listHashtagVideos({
-   *   hashtag: 'hashtag',
+   *   hashtag: 'cooking',
    * });
    * ```
    */
@@ -257,24 +251,23 @@ export class Tiktok extends APIResource {
   }
 
   /**
-   * Fetch one page of TikTok videos using a sound clip, identified by music_id.
-   * Continue with next_cursor and the same music_id; cursors are opaque. Duplicate
-   * results are preserved. Each successful page, including an empty page, is charged
-   * once. Media links are temporary.
+   * Fetch one page of TikTok videos using a sound clip, identified by `music_id`.
+   * Pass `data.next_cursor` unchanged with the same `music_id`. Duplicate results
+   * are preserved. Each successful page, including an empty page, is charged once.
+   * Media links are temporary.
    *
-   * **Availability:** When live data is temporarily unavailable this endpoint
-   * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
-   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
-   * already be settled before a later service error; retain its payment receipt and
-   * do not assume a `503` reverses that payment.
+   * For `503 service_unavailable`, honor `Retry-After` when present and use
+   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
+   * Check
+   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
+   * before retrying a paid call.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
    * @example
    * ```ts
    * const response = await client.raw.tiktok.listMusicVideos({
-   *   music_id: '496',
+   *   music_id: '7517114944362499342',
    * });
    * ```
    */
@@ -289,12 +282,11 @@ export class Tiktok extends APIResource {
    * Fetch one cursor-paginated page of normalized TikTok videos. Signed media URLs
    * are temporary and should be downloaded promptly.
    *
-   * **Availability:** When live data is temporarily unavailable this endpoint
-   * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
-   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
-   * already be settled before a later service error; retain its payment receipt and
-   * do not assume a `503` reverses that payment.
+   * For `503 service_unavailable`, honor `Retry-After` when present and use
+   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
+   * Check
+   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
+   * before retrying a paid call.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
@@ -316,12 +308,11 @@ export class Tiktok extends APIResource {
   /**
    * Fetch one cursor-paginated page of normalized comments for a TikTok video URL.
    *
-   * **Availability:** When live data is temporarily unavailable this endpoint
-   * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
-   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
-   * already be settled before a later service error; retain its payment receipt and
-   * do not assume a `503` reverses that payment.
+   * For `503 service_unavailable`, honor `Retry-After` when present and use
+   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
+   * Check
+   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
+   * before retrying a paid call.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
@@ -341,22 +332,21 @@ export class Tiktok extends APIResource {
 
   /**
    * Fetch one page of TikTok user search results. Unknown profile fields are null.
-   * Continue with next_cursor and the same query; treat cursors as opaque. A
-   * successful page is charged once, including an empty page.
+   * Pass `data.next_cursor` unchanged with the same query. A successful page is
+   * charged once, including an empty page.
    *
-   * **Availability:** When live data is temporarily unavailable this endpoint
-   * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
-   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
-   * already be settled before a later service error; retain its payment receipt and
-   * do not assume a `503` reverses that payment.
+   * For `503 service_unavailable`, honor `Retry-After` when present and use
+   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
+   * Check
+   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
+   * before retrying a paid call.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
    * @example
    * ```ts
    * const response = await client.raw.tiktok.searchUsers({
-   *   query: 'query',
+   *   query: 'cooking',
    * });
    * ```
    */
@@ -368,24 +358,23 @@ export class Tiktok extends APIResource {
   }
 
   /**
-   * Fetch one relevance-ordered page of TikTok videos matching a query. Continue
-   * with next_cursor and the same query; cursors are opaque. Duplicate results are
+   * Fetch one relevance-ordered page of TikTok videos matching a query. Pass
+   * `data.next_cursor` unchanged with the same query. Duplicate results are
    * preserved. Each successful page, including an empty page, is charged once. Media
    * links are temporary.
    *
-   * **Availability:** When live data is temporarily unavailable this endpoint
-   * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
-   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
-   * already be settled before a later service error; retain its payment receipt and
-   * do not assume a `503` reverses that payment.
+   * For `503 service_unavailable`, honor `Retry-After` when present and use
+   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
+   * Check
+   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
+   * before retrying a paid call.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
    * @example
    * ```ts
    * const response = await client.raw.tiktok.searchVideos({
-   *   query: 'query',
+   *   query: 'cooking',
    * });
    * ```
    */

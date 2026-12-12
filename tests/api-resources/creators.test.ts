@@ -83,15 +83,15 @@ describe('resource creators', () => {
         followers: { max: 500000, min: 25000 },
         verified: true,
       },
-      limit: 20,
+      limit: 5,
     });
   });
 
   // Mock server tests are disabled
   test.skip('match: only required params', async () => {
     const responsePromise = client.creators.match({
-      creators: [{}, {}],
-      intent: { query: 'Promote our new plant-based protein powder' },
+      creators: [{}],
+      intent: { query: 'Find home-workout educators for a resistance-band campaign' },
     });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
@@ -111,15 +111,10 @@ describe('resource creators', () => {
           platform: 'instagram',
           username: 'fitness_coach_jane',
         },
-        {
-          creator_id: '123e4567-e89b-12d3-a456-426614174000',
-          platform: 'instagram',
-          username: 'fitness_coach_jane',
-        },
       ],
       intent: {
-        query: 'Promote our new plant-based protein powder',
-        context: 'Target audience is health-conscious millennials interested in sustainable fitness',
+        query: 'Find home-workout educators for a resistance-band campaign',
+        context: 'Target audience is health-conscious millennials',
       },
     });
   });

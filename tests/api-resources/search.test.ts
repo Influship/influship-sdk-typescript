@@ -10,7 +10,9 @@ const client = new Influship({
 describe('resource search', () => {
   // Mock server tests are disabled
   test.skip('create: only required params', async () => {
-    const responsePromise = client.search.create({ query: 'fitness influencers who post workout videos' });
+    const responsePromise = client.search.create({
+      query: 'fitness creators focused on practical home workouts',
+    });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -23,7 +25,7 @@ describe('resource search', () => {
   // Mock server tests are disabled
   test.skip('create: required and optional params', async () => {
     const response = await client.search.create({
-      query: 'fitness influencers who post workout videos',
+      query: 'fitness creators focused on practical home workouts',
       creator_kinds: ['INFLUENCER'],
       filters: {
         engagement_rate: { max: 10, min: 2 },
@@ -37,7 +39,7 @@ describe('resource search', () => {
 
   // Mock server tests are disabled
   test.skip('retrieve', async () => {
-    const responsePromise = client.search.retrieve('123e4567-e89b-12d3-a456-426614174000');
+    const responsePromise = client.search.retrieve('987fcdeb-51a2-43d7-8b90-123456789abc');
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -52,7 +54,7 @@ describe('resource search', () => {
     // ensure the request options are being passed correctly by passing an invalid HTTP method in order to cause an error
     await expect(
       client.search.retrieve(
-        '123e4567-e89b-12d3-a456-426614174000',
+        '987fcdeb-51a2-43d7-8b90-123456789abc',
         { cursor: 'cursor', limit: 25 },
         { path: '/_stainless_unknown_path' },
       ),

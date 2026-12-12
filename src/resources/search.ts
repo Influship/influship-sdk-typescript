@@ -9,31 +9,34 @@ import { RequestOptions } from '../internal/request-options';
 import { path } from '../internal/utils/path';
 
 /**
- * AI-powered semantic search to find creators using natural language queries. Understands intent and context to match creators based on content themes, audience, and style.
+ * Find Instagram creators from a brief, reopen a search and submit feedback.
  */
 export class Search extends APIResource {
   /**
    * Find Instagram creators from a natural-language brief. Each result includes
    * ranking, reasons, and available evidence.
    *
-   * **Small trial:** Set `limit: 5` for a maximum API-key/OAuth search cost of 35
-   * credits (\$0.35). Changing the limit changes the billing cap; omitting it
-   * uses 25. Payment-protocol requests follow their separate quote rules.
+   * **Playground calls use real credits.** Expand optional fields and set `limit: 5`
+   * for a maximum account charge of 35 credits (\$0.35). The default limit is 25.
+   * [x402 and MPP](https://docs.influship.com/guides/x402#pricing) use a separate
+   * quote.
    *
-   * **Before sending:** Expand optional fields to inspect and change the limit.
-   * Playground calls use real credits.
+   * Check
+   * [ranking quality](https://docs.influship.com/concepts/semantic-search#search-quality)
+   * before displaying scores. The response includes all delivered creators. Save
+   * `search_id` to reread those results for free.
    *
-   * The POST delivers its visible results together. Use the returned `search_id` to
-   * reread saved results for free; inspect
-   * [search quality](/concepts/semantic-search#search-quality) before displaying
-   * scores.
+   * [MCP](https://docs.influship.com/guides/mcp-server#tools) ·
+   * `semantic_search_creators`
    *
    * **Pricing**: 25 credits base + 2 credits per creator returned
    *
    * @example
    * ```ts
    * const search = await client.search.create({
-   *   query: 'fitness influencers who post workout videos',
+   *   query:
+   *     'fitness creators focused on practical home workouts',
+   *   limit: 5,
    * });
    * ```
    */
@@ -42,10 +45,13 @@ export class Search extends APIResource {
   }
 
   /**
-   * Paginate through results from a previous search. Use the `search_id` returned by
-   * `POST /v1/search` to fetch additional pages.
+   * Read the creators already returned by `POST /v1/search`. Use its `search_id` and
+   * the original credential. The page size changes how many results you read at a
+   * time. It cannot expand the original search.
    *
-   * Search sessions expire after 1 hour. After expiry, a new search must be run.
+   * Pass `next_cursor` as `cursor` while `has_more` is true. On `404`, check the ID
+   * and account before starting another paid search. See
+   * [pagination](https://docs.influship.com/guides/pagination).
    *
    * **Pricing**: 0 credits (included with initial search)
    *
@@ -53,7 +59,7 @@ export class Search extends APIResource {
    * ```ts
    * // Automatically fetches more pages as needed.
    * for await (const searchRetrieveResponse of client.search.retrieve(
-   *   '123e4567-e89b-12d3-a456-426614174000',
+   *   '987fcdeb-51a2-43d7-8b90-123456789abc',
    * )) {
    *   // ...
    * }

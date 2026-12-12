@@ -149,9 +149,8 @@ You can use the `for await … of` syntax to iterate through items across all pa
 async function fetchAllSearchRetrieveResponses(params) {
   const allSearchRetrieveResponses = [];
   // Automatically fetches more pages as needed.
-  for await (const searchRetrieveResponse of client.search.retrieve('search_abc123', {
-    cursor: 'eyJvZmZzZXQiOjEwfQ==',
-    limit: 10,
+  for await (const searchRetrieveResponse of client.search.retrieve('987fcdeb-51a2-43d7-8b90-123456789abc', {
+    limit: 5,
   })) {
     allSearchRetrieveResponses.push(searchRetrieveResponse);
   }
@@ -162,10 +161,7 @@ async function fetchAllSearchRetrieveResponses(params) {
 Alternatively, you can request a single page at a time:
 
 ```ts
-let page = await client.search.retrieve('search_abc123', {
-  cursor: 'eyJvZmZzZXQiOjEwfQ==',
-  limit: 10,
-});
+let page = await client.search.retrieve('987fcdeb-51a2-43d7-8b90-123456789abc', { limit: 5 });
 for (const searchRetrieveResponse of page.data) {
   console.log(searchRetrieveResponse);
 }

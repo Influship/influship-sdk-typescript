@@ -11,15 +11,15 @@ import { path } from '../../internal/utils/path';
  */
 export class Youtube extends APIResource {
   /**
-   * Fetch fresh YouTube channel data including subscriber count, video count, and
-   * total views.
+   * Read subscriber count, video count and total views. Set `include_videos=true` to
+   * include recent videos in `data.videos` (empty by default). `video_limit` accepts
+   * 1–50 and defaults to 12.
    *
-   * **Availability:** When live data is temporarily unavailable this endpoint
-   * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
-   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
-   * already be settled before a later service error; retain its payment receipt and
-   * do not assume a `503` reverses that payment.
+   * For `503 service_unavailable`, honor `Retry-After` when present and use
+   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
+   * Check
+   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
+   * before retrying a paid call.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#youtube-live-data)
    *
@@ -39,22 +39,15 @@ export class Youtube extends APIResource {
   }
 
   /**
-   * Fetch transcripts for multiple videos from a YouTube channel. Videos can be
-   * sorted by popularity, newest, or oldest before selection.
+   * Fetch captions for up to 20 videos. Sort by `newest`, `popular` or `oldest` and
+   * set `include_segments=true` for timestamps. Check `data.items` for individual
+   * failures and `data.transcripts_fetched` for the delivered count.
    *
-   * **Features:**
-   *
-   * - Fetches up to 20 video transcripts per request
-   * - Sort by popular (most views), newest, or oldest
-   * - Partial success — individual video failures don't block the response
-   * - Optional timestamped segments for each transcript
-   *
-   * **Availability:** When live data is temporarily unavailable this endpoint
-   * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
-   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
-   * already be settled before a later service error; retain its payment receipt and
-   * do not assume a `503` reverses that payment.
+   * For `503 service_unavailable`, honor `Retry-After` when present and use
+   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
+   * Check
+   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
+   * before retrying a paid call.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#youtube-live-data)
    *
@@ -75,30 +68,21 @@ export class Youtube extends APIResource {
   }
 
   /**
-   * Fetch YouTube video transcript/captions. Returns timestamped segments and full
-   * text. Useful for content analysis.
+   * Fetch manual or auto-generated captions in the selected language. Read
+   * `data.full_text` for plain text or `data.transcript[]` for segments timed in
+   * seconds.
    *
-   * **Supported sources:**
+   * Stop on `403 scraping_failed` with `content_unavailable`. This does not confirm
+   * deletion. For `503` with `content_not_ready`, wait 300 seconds before trying
+   * again with account credentials. Missing captions and private or removed videos
+   * can return `404`. See
+   * [caption availability](https://docs.influship.com/guides/youtube-live-data#caption-availability-and-retries).
    *
-   * - Manual captions (highest quality)
-   * - Auto-generated captions
-   * - Multiple language tracks
-   *
-   * **Caption availability:** A `403 scraping_failed` response with
-   * `error.details.upstream_error: content_unavailable` means YouTube did not make
-   * the video available to this request; it does not confirm deletion. Do not
-   * automatically repeat that request. A scheduled video whose captions are not
-   * ready returns `503 service_unavailable` with
-   * `error.details.upstream_error: content_not_ready` and `Retry-After: 300`. Wait
-   * for that interval and keep later attempts bounded. Missing captions and private
-   * or removed videos return `404`.
-   *
-   * **Availability:** When live data is temporarily unavailable this endpoint
-   * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
-   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
-   * already be settled before a later service error; retain its payment receipt and
-   * do not assume a `503` reverses that payment.
+   * For `503 service_unavailable`, honor `Retry-After` when present and use
+   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
+   * Check
+   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
+   * before retrying a paid call.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#youtube-live-data)
    *
@@ -121,12 +105,11 @@ export class Youtube extends APIResource {
    * Fetch fresh video metadata including description, exact publish timestamp when
    * available, views, likes, comments, tags, categories, and channel identity.
    *
-   * **Availability:** When live data is temporarily unavailable this endpoint
-   * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
-   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
-   * already be settled before a later service error; retain its payment receipt and
-   * do not assume a `503` reverses that payment.
+   * For `503 service_unavailable`, honor `Retry-After` when present and use
+   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
+   * Check
+   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
+   * before retrying a paid call.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#youtube-live-data)
    *
@@ -142,29 +125,26 @@ export class Youtube extends APIResource {
   }
 
   /**
-   * Search YouTube videos and channels.
+   * Search YouTube videos and channels. Each request fetches one billable page. Pass
+   * `data.next_cursor` unchanged as `cursor` with the same filters, even on a short
+   * page. A successful response with `data.next_cursor: null` ends the search.
    *
-   * Each request fetches one page. Pass `next_cursor` back as `cursor` to fetch and
-   * bill the next page.
+   * Preserve collected results on failure. Stop automatic retries for
+   * `502 upstream_contract_broken`. Retry a temporary `503` with the
+   * [same cursor](https://docs.influship.com/guides/youtube-live-data#continue-to-the-next-page).
    *
-   * Only a successful response with `next_cursor: null` marks completion. Invalid
-   * result pages return `502 upstream_contract_broken`. Preserve collected results
-   * on failure. Stop automatic retries for `502 upstream_contract_broken`; use
-   * bounded backoff with the same cursor for temporary `503` pagination failures.
-   *
-   * **Availability:** When live data is temporarily unavailable this endpoint
-   * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
-   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
-   * already be settled before a later service error; retain its payment receipt and
-   * do not assume a `503` reverses that payment.
+   * For `503 service_unavailable`, honor `Retry-After` when present and use
+   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
+   * Check
+   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
+   * before retrying a paid call.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#youtube-live-data)
    *
    * @example
    * ```ts
    * const response = await client.raw.youtube.search({
-   *   q: 'fitness workout',
+   *   q: 'mini documentary urban planning',
    * });
    * ```
    */
@@ -175,19 +155,18 @@ export class Youtube extends APIResource {
   /**
    * Get localized YouTube search suggestions for a partial query.
    *
-   * **Availability:** When live data is temporarily unavailable this endpoint
-   * returns `503` with `error.code: service_unavailable` in the standard error
-   * envelope. Honor `Retry-After` when present and retry with bounded backoff;
-   * API-key/OAuth usage billing and x402 do not charge these failures. MPP may
-   * already be settled before a later service error; retain its payment receipt and
-   * do not assume a `503` reverses that payment.
+   * For `503 service_unavailable`, honor `Retry-After` when present and use
+   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
+   * Check
+   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
+   * before retrying a paid call.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#youtube-live-data)
    *
    * @example
    * ```ts
    * const response = await client.raw.youtube.typeahead({
-   *   q: 'x',
+   *   q: 'urban plan',
    * });
    * ```
    */

@@ -9,13 +9,11 @@ import { RequestOptions } from '../internal/request-options';
  */
 export class CreatorEmails extends APIResource {
   /**
-   * Look up known email addresses for creators by creator ID or social username.
-   *
-   * **Billing behavior:**
-   *
-   * - Charged only for unique resolved creators with at least one returned email
-   * - Empty and unresolved results are not billable
-   * - Returns validation status so unvalidated emails are explicit
+   * Look up known addresses by creator ID or Instagram username. Check each
+   * address's
+   * [validation status](https://docs.influship.com/guides/lookup-creator-emails#choose-how-to-use-an-address)
+   * before use. Each unique creator with returned emails counts once. Empty or
+   * unresolved results are free.
    *
    * **Pricing**: 5 credits per creator with at least one returned email ($0.05)
    */

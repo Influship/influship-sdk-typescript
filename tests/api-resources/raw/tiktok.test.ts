@@ -10,7 +10,7 @@ const client = new Influship({
 describe('resource tiktok', () => {
   // Mock server tests are disabled
   test.skip('getMusic: only required params', async () => {
-    const responsePromise = client.raw.tiktok.getMusic({ music_id: '496' });
+    const responsePromise = client.raw.tiktok.getMusic({ music_id: '7517114944362499342' });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -22,7 +22,7 @@ describe('resource tiktok', () => {
 
   // Mock server tests are disabled
   test.skip('getMusic: required and optional params', async () => {
-    const response = await client.raw.tiktok.getMusic({ music_id: '496' });
+    const response = await client.raw.tiktok.getMusic({ music_id: '7517114944362499342' });
   });
 
   // Mock server tests are disabled
@@ -61,7 +61,9 @@ describe('resource tiktok', () => {
 
   // Mock server tests are disabled
   test.skip('getVideoCaptions: only required params', async () => {
-    const responsePromise = client.raw.tiktok.getVideoCaptions({ url: 'https://example.com' });
+    const responsePromise = client.raw.tiktok.getVideoCaptions({
+      url: 'https://www.tiktok.com/@creator/video/7517114944362499342',
+    });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -73,7 +75,9 @@ describe('resource tiktok', () => {
 
   // Mock server tests are disabled
   test.skip('getVideoCaptions: required and optional params', async () => {
-    const response = await client.raw.tiktok.getVideoCaptions({ url: 'https://example.com' });
+    const response = await client.raw.tiktok.getVideoCaptions({
+      url: 'https://www.tiktok.com/@creator/video/7517114944362499342',
+    });
   });
 
   // Mock server tests are disabled
@@ -99,7 +103,9 @@ describe('resource tiktok', () => {
 
   // Mock server tests are disabled
   test.skip('getVideoTranscripts: only required params', async () => {
-    const responsePromise = client.raw.tiktok.getVideoTranscripts({ urls: ['https://example.com'] });
+    const responsePromise = client.raw.tiktok.getVideoTranscripts({
+      urls: ['https://www.tiktok.com/@creator/video/7517114944362499342'],
+    });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -112,14 +118,16 @@ describe('resource tiktok', () => {
   // Mock server tests are disabled
   test.skip('getVideoTranscripts: required and optional params', async () => {
     const response = await client.raw.tiktok.getVideoTranscripts({
-      urls: ['https://example.com'],
-      mode: 'auto',
+      urls: ['https://www.tiktok.com/@creator/video/7517114944362499342'],
+      mode: 'captions',
     });
   });
 
   // Mock server tests are disabled
   test.skip('getVideos: only required params', async () => {
-    const responsePromise = client.raw.tiktok.getVideos({ urls: ['https://example.com'] });
+    const responsePromise = client.raw.tiktok.getVideos({
+      urls: ['https://www.tiktok.com/@creator/video/7517114944362499342'],
+    });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -131,7 +139,9 @@ describe('resource tiktok', () => {
 
   // Mock server tests are disabled
   test.skip('getVideos: required and optional params', async () => {
-    const response = await client.raw.tiktok.getVideos({ urls: ['https://example.com'] });
+    const response = await client.raw.tiktok.getVideos({
+      urls: ['https://www.tiktok.com/@creator/video/7517114944362499342'],
+    });
   });
 
   // Mock server tests are disabled
@@ -160,7 +170,7 @@ describe('resource tiktok', () => {
 
   // Mock server tests are disabled
   test.skip('listHashtagVideos: only required params', async () => {
-    const responsePromise = client.raw.tiktok.listHashtagVideos({ hashtag: 'hashtag' });
+    const responsePromise = client.raw.tiktok.listHashtagVideos({ hashtag: 'cooking' });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -172,12 +182,12 @@ describe('resource tiktok', () => {
 
   // Mock server tests are disabled
   test.skip('listHashtagVideos: required and optional params', async () => {
-    const response = await client.raw.tiktok.listHashtagVideos({ hashtag: 'hashtag', cursor: 'x' });
+    const response = await client.raw.tiktok.listHashtagVideos({ hashtag: 'cooking', cursor: 'x' });
   });
 
   // Mock server tests are disabled
   test.skip('listMusicVideos: only required params', async () => {
-    const responsePromise = client.raw.tiktok.listMusicVideos({ music_id: '496' });
+    const responsePromise = client.raw.tiktok.listMusicVideos({ music_id: '7517114944362499342' });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -189,7 +199,10 @@ describe('resource tiktok', () => {
 
   // Mock server tests are disabled
   test.skip('listMusicVideos: required and optional params', async () => {
-    const response = await client.raw.tiktok.listMusicVideos({ music_id: '496', cursor: 'x' });
+    const response = await client.raw.tiktok.listMusicVideos({
+      music_id: '7517114944362499342',
+      cursor: 'x',
+    });
   });
 
   // Mock server tests are disabled
@@ -244,7 +257,7 @@ describe('resource tiktok', () => {
 
   // Mock server tests are disabled
   test.skip('searchUsers: only required params', async () => {
-    const responsePromise = client.raw.tiktok.searchUsers({ query: 'query' });
+    const responsePromise = client.raw.tiktok.searchUsers({ query: 'cooking' });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -256,12 +269,12 @@ describe('resource tiktok', () => {
 
   // Mock server tests are disabled
   test.skip('searchUsers: required and optional params', async () => {
-    const response = await client.raw.tiktok.searchUsers({ query: 'query', cursor: 'x' });
+    const response = await client.raw.tiktok.searchUsers({ query: 'cooking', cursor: 'x' });
   });
 
   // Mock server tests are disabled
   test.skip('searchVideos: only required params', async () => {
-    const responsePromise = client.raw.tiktok.searchVideos({ query: 'query' });
+    const responsePromise = client.raw.tiktok.searchVideos({ query: 'cooking' });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -273,6 +286,6 @@ describe('resource tiktok', () => {
 
   // Mock server tests are disabled
   test.skip('searchVideos: required and optional params', async () => {
-    const response = await client.raw.tiktok.searchVideos({ query: 'query', cursor: 'x' });
+    const response = await client.raw.tiktok.searchVideos({ query: 'cooking', cursor: 'x' });
   });
 });

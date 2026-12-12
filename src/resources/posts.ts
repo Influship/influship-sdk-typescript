@@ -9,35 +9,20 @@ import { RequestOptions } from '../internal/request-options';
  */
 export class Posts extends APIResource {
   /**
-   * Retrieve Instagram posts for a creator or profile with engagement metrics and
-   * media data. Only Instagram posts are returned.
+   * Read stored Instagram posts using `creator_id` for all linked accounts or
+   * `platform` and `username` for one account. Username matching ignores case. A
+   * creator without Instagram profiles returns an empty page.
    *
-   * **Query options:**
+   * Sort by `recent` (default), `most_likes`, `most_views`, `most_comments` or
+   * `top_engagement`. Engagement uses (likes + comments) / views and places posts
+   * without measurable views last.
    *
-   * - By creator: Use `creator_id` to get posts across all of their Instagram
-   *   profiles. Creators without an Instagram profile return an empty page
-   * - By profile: Use `platform` + `username` for a specific profile's posts.
-   *   Usernames are matched case-insensitively
+   * Keep the same `sort` when
+   * [paging](https://docs.influship.com/guides/pagination#posts-pagination). For
+   * `503 service_unavailable`, honor `Retry-After` and retry the same query and
+   * cursor with bounded backoff. Another paid attempt requires a new payment.
    *
-   * **Sort options:**
-   *
-   * - `recent`: Most recent posts first (default)
-   * - `top_engagement`: Highest view-based engagement rate first, calculated as
-   *   (likes + comments) / views. Posts without measurable views sort last
-   * - `most_likes`: Most likes first
-   * - `most_views`: Most views first (video content)
-   * - `most_comments`: Most comments first
-   *
-   * Pagination uses an opaque keyset cursor. Pass `next_cursor` back with the same
-   * `sort` value; cursors cannot be reused across sort orders.
-   *
-   * If the service temporarily cannot read posts, it can return `503` with
-   * `service_unavailable`. Honor `Retry-After` when present and retry the same query
-   * and cursor with bounded backoff. Retrying a settled pay-per-request call
-   * requires another payment.
-   *
-   * Also callable as the `get_posts` MCP tool — see
-   * [the MCP server guide](/guides/mcp-server) for setup.
+   * [MCP](https://docs.influship.com/guides/mcp-server#tools) · `get_posts`
    *
    * **Pricing**: 0.05 credits per post returned ($0.0005)
    */
