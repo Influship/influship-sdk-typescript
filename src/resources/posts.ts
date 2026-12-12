@@ -9,20 +9,9 @@ import { RequestOptions } from '../internal/request-options';
  */
 export class Posts extends APIResource {
   /**
-   * Read stored Instagram posts using `creator_id` for all linked accounts or
-   * `platform` and `username` for one account. Username matching ignores case. A
-   * creator without Instagram profiles returns an empty page.
-   *
-   * Sort by `recent` (default), `most_likes`, `most_views`, `most_comments` or
-   * `top_engagement`. Engagement uses (likes + comments) / views and places posts
-   * without measurable views last.
-   *
-   * Keep the same `sort` when
-   * [paging](https://docs.influship.com/guides/pagination#posts-pagination). For
-   * `503 service_unavailable`, honor `Retry-After` and retry the same query and
-   * cursor with bounded backoff. Another paid attempt requires a new payment.
-   *
-   * [MCP](https://docs.influship.com/guides/mcp-server#tools) · `get_posts`
+   * Use `creator_id` for all linked Instagram accounts, or `platform` and `username`
+   * for one account. Keep `sort` fixed when
+   * [paging](https://docs.influship.com/guides/pagination#posts-pagination).
    *
    * **Pricing**: 0.05 credits per post returned ($0.0005)
    */

@@ -12,20 +12,10 @@ import { path } from '../../internal/utils/path';
  */
 export class Instagram extends APIResource {
   /**
-   * Fetch one Instagram post by shortcode. Read `data.post.video_url` for the
-   * selected stream, `data.post.video_versions[]` for alternatives and
-   * `data.post.carousel_items[].video_url` for video slides.
-   * [Download media](https://docs.influship.com/guides/download-instagram-videos#single-video)
-   * before signed links expire in about 24 hours.
-   *
-   * Preserve known counts when `view_count` is missing. Optional tags, music,
-   * location, partnership and display metadata can be omitted or null.
-   *
-   * For `503 service_unavailable`, honor `Retry-After` when present and use
-   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
-   * Check
-   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
-   * before retrying a paid call.
+   * Use `data.post.video_url` for the selected video or
+   * `data.post.carousel_items[].video_url` for individual slides.
+   * [Signed URLs](https://docs.influship.com/guides/download-instagram-videos#single-video)
+   * expire in about 24 hours.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#instagram-live-data)
    *
@@ -41,18 +31,8 @@ export class Instagram extends APIResource {
   }
 
   /**
-   * Fetch 1–20 Instagram posts by shortcode. Check each item for success or error.
-   * Download signed `video_url` and `video_versions[]` streams within about 24
-   * hours.
-   *
-   * API keys and OAuth count successful entries. x402 and MPP quote the full
-   * request.
-   *
-   * For `503 service_unavailable`, honor `Retry-After` when present and use
-   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
-   * Check
-   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
-   * before retrying a paid call.
+   * Fetch up to 20 posts by shortcode. A successful response can contain
+   * [individual failures](https://docs.influship.com/guides/live-platform-data#billing-and-retries).
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#instagram-live-data)
    *
@@ -68,25 +48,10 @@ export class Instagram extends APIResource {
   }
 
   /**
-   * Fetch a public Instagram profile. By default, `data.posts` is empty. Set
-   * `include_posts=true` for recent photos, carousels and videos. `post_limit`
-   * accepts 1–50 and defaults to 12.
-   *
-   * `data.media_count` is the profile total or `null` when unknown. A missing
-   * `view_count` means views are unavailable.
-   * [Check optional fields and media URLs](https://docs.influship.com/guides/download-instagram-videos#profile-counts-and-omitted-fields)
-   * before saving results.
-   *
-   * Keep previous data if a complete profile or selected post is unavailable. Stop
-   * automatic retries for a private account (`403 forbidden` with `profile_private`)
-   * or invalid source data (`502 upstream_contract_broken`). Neither confirms
-   * deletion.
-   *
-   * For `503 service_unavailable`, honor `Retry-After` when present and use
-   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
-   * Check
-   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
-   * before retrying a paid call.
+   * Set `include_posts=true` to include recent posts. `data.media_count` is the
+   * profile total, even when `data.posts` is empty.
+   * [Missing counts](https://docs.influship.com/guides/download-instagram-videos#profile-counts-and-omitted-fields)
+   * mean the value is unknown.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#instagram-live-data)
    *
@@ -106,15 +71,8 @@ export class Instagram extends APIResource {
   }
 
   /**
-   * Transcribe an Instagram video by shortcode. Read `data.full_text` for the text.
-   * A reused transcript can omit `data.post`. Fetch the post separately for current
-   * stats or media URLs.
-   *
-   * For `503 service_unavailable`, honor `Retry-After` when present and use
-   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
-   * Check
-   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
-   * before retrying a paid call.
+   * Transcribe a video by shortcode. A cached transcript can omit `data.post`. Fetch
+   * the post separately for current metrics.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#instagram-live-data)
    *
@@ -134,17 +92,8 @@ export class Instagram extends APIResource {
   }
 
   /**
-   * Transcribe 1–10 Instagram videos by shortcode. Inspect each item for success or
-   * error. A reused transcript can omit post metadata.
-   *
-   * API keys and OAuth count successful transcripts. x402 and MPP quote the full
-   * request.
-   *
-   * For `503 service_unavailable`, honor `Retry-After` when present and use
-   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
-   * Check
-   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
-   * before retrying a paid call.
+   * Transcribe up to 10 videos by shortcode. Check each result for errors. A cached
+   * transcript can omit post metadata.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#instagram-live-data)
    *

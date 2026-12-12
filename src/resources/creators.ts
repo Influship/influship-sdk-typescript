@@ -12,15 +12,9 @@ import { path } from '../internal/utils/path';
  */
 export class Creators extends APIResource {
   /**
-   * Get a creator's summary and content themes. Set `include=profiles` to include
-   * linked Instagram accounts and metrics. Other platforms are omitted and the list
-   * can be empty.
-   *
-   * During [ingestion](https://docs.influship.com/guides/ingest-creators-on-demand),
-   * a free `202` response contains the ID and `status: "pending"`. Wait for
-   * `Retry-After`. Hidden or unavailable creators return `404`.
-   *
-   * [MCP](https://docs.influship.com/guides/mcp-server#tools) · `get_creator`
+   * Add `include=profiles` for linked Instagram accounts and metrics.
+   * [Pending imports](https://docs.influship.com/guides/ingest-creators-on-demand)
+   * return `202` at no charge. Wait for `Retry-After` before polling again.
    *
    * **Pricing**: 0.1 credits per request ($0.001)
    *
@@ -40,14 +34,7 @@ export class Creators extends APIResource {
   }
 
   /**
-   * Match a name, username or display name by prefix. For example, `fit` matches
-   * `fitness_coach`. Results identify the matched field and value.
-   *
-   * Set `scope` to `creator_only` for identity, `matched_platforms` for matching
-   * profiles or `all_platforms` (default) for all linked Instagram profiles.
-   *
-   * [MCP](https://docs.influship.com/guides/mcp-server#tools) ·
-   * `autocomplete_creators`
+   * Find a creator ID from a partial name or Instagram username.
    *
    * **Pricing**: 0.05 credits per request ($0.0005)
    *
@@ -66,16 +53,9 @@ export class Creators extends APIResource {
   }
 
   /**
-   * Find Instagram creators similar to 1–10 seeds. Pass creator IDs or Instagram
-   * usernames and optionally
-   * [weight each seed](https://docs.influship.com/concepts/lookalikes). Review the
-   * ranked similarity scores and shared traits.
-   *
-   * If no seed is available for matching, `404 seed_not_found` means you need a
-   * different seed.
-   *
-   * [MCP](https://docs.influship.com/guides/mcp-server#tools) ·
-   * `find_lookalike_creators`
+   * Rank Instagram creators by similarity to 1–10
+   * [weighted seeds](https://docs.influship.com/concepts/lookalikes). Each seed can
+   * be a creator ID or an Instagram username.
    *
    * **Pricing**: 1.5 credits per creator returned ($0.015)
    *
@@ -109,14 +89,9 @@ export class Creators extends APIResource {
   }
 
   /**
-   * Score up to 100 creators against a campaign brief and target audience. Review
-   * the 0–1 fit score, decision (`good`, `neutral` or `avoid`) and
-   * [supporting evidence](https://docs.influship.com/concepts/match-reasons#campaign-match-reasons).
-   *
-   * Check `analysis_unavailable` before displaying a score. Use `source_post_url`
-   * for a link when present.
-   *
-   * [MCP](https://docs.influship.com/guides/mcp-server#tools) · `match_creators`
+   * Score up to 100 creators against a campaign brief. When `analysis_unavailable`
+   * is true,
+   * [ignore the placeholder score and decision](https://docs.influship.com/concepts/match-reasons#campaign-match-reasons).
    *
    * **Pricing**: 1 credit per creator scored ($0.01)
    *
@@ -423,7 +398,7 @@ export interface CreatorRetrieveParams {
 
 export interface CreatorAutocompleteParams {
   /**
-   * Search query (min 2 characters)
+   * Two characters match word prefixes. Three or more also match inside words.
    */
   q: string;
 
@@ -438,7 +413,8 @@ export interface CreatorAutocompleteParams {
   platform?: 'instagram';
 
   /**
-   * Which platforms to include in results
+   * Use creator_only or matched_platforms to exclude creators without a matching
+   * platform account.
    */
   scope?: 'creator_only' | 'matched_platforms' | 'all_platforms';
 }

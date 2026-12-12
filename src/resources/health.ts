@@ -9,7 +9,7 @@ import { RequestOptions } from '../internal/request-options';
  */
 export class Health extends APIResource {
   /**
-   * Check API health status. No authentication required.
+   * Check connectivity without a key.
    */
   check(options?: RequestOptions): APIPromise<HealthCheckResponse> {
     return this._client.get('/health', options);

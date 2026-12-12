@@ -10,13 +10,8 @@ import { path } from '../internal/utils/path';
  */
 export class Profiles extends APIResource {
   /**
-   * Look up an indexed Instagram account by username. Review its bio, avatar,
-   * verification, engagement, follower growth and posting activity. Check
-   * [freshness](https://docs.influship.com/concepts/creators-vs-profiles#read-freshness-timestamps)
-   * or
-   * [fetch a live profile](https://docs.influship.com/guides/download-instagram-videos).
-   *
-   * [MCP](https://docs.influship.com/guides/mcp-server#tools) · `get_profile`
+   * Look up an indexed Instagram account by username. For current posts, use the
+   * [live profile](https://docs.influship.com/api-reference/live-scraping/get-live-instagram-profile).
    *
    * **Pricing**: 0.1 credits per request ($0.001)
    *
@@ -34,12 +29,9 @@ export class Profiles extends APIResource {
   }
 
   /**
-   * Resolve up to 100 Instagram handles. The `data` array contains found profiles.
-   * Check `not_found` for missing handles you want to
-   * [add](https://docs.influship.com/guides/ingest-creators-on-demand). Only
-   * resolved profiles count toward usage.
-   *
-   * [MCP](https://docs.influship.com/guides/mcp-server#tools) · `lookup_profiles`
+   * Resolve up to 100 Instagram handles.
+   * [Import missing handles](https://docs.influship.com/guides/ingest-creators-on-demand)
+   * from `not_found`.
    *
    * **Pricing**: 0.1 credits per profile ($0.001)
    *

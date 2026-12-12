@@ -13,21 +13,9 @@ import { path } from '../internal/utils/path';
  */
 export class Search extends APIResource {
   /**
-   * Find Instagram creators from a natural-language brief. Each result includes
-   * ranking, reasons, and available evidence.
-   *
-   * **Playground calls use real credits.** Expand optional fields and set `limit: 5`
-   * for a maximum account charge of 35 credits (\$0.35). The default limit is 25.
-   * [x402 and MPP](https://docs.influship.com/guides/x402#pricing) use a separate
-   * quote.
-   *
-   * Check
-   * [ranking quality](https://docs.influship.com/concepts/semantic-search#search-quality)
-   * before displaying scores. The response includes all delivered creators. Save
-   * `search_id` to reread those results for free.
-   *
-   * [MCP](https://docs.influship.com/guides/mcp-server#tools) ·
-   * `semantic_search_creators`
+   * Find Instagram creators who match a brief. Use `search_id` to
+   * [reopen the results](https://docs.influship.com/api-reference/search/get-search-results-page)
+   * for free.
    *
    * **Pricing**: 25 credits base + 2 credits per creator returned
    *
@@ -45,13 +33,9 @@ export class Search extends APIResource {
   }
 
   /**
-   * Read the creators already returned by `POST /v1/search`. Use its `search_id` and
-   * the original credential. The page size changes how many results you read at a
-   * time. It cannot expand the original search.
-   *
-   * Pass `next_cursor` as `cursor` while `has_more` is true. On `404`, check the ID
-   * and account before starting another paid search. See
-   * [pagination](https://docs.influship.com/guides/pagination).
+   * Use the `search_id` and credential from the original search. Changing `limit`
+   * changes the [page size](https://docs.influship.com/guides/pagination) within
+   * that result set.
    *
    * **Pricing**: 0 credits (included with initial search)
    *
@@ -290,18 +274,17 @@ export interface SearchCreateParams {
   query: string;
 
   /**
-   * Restrict results to specific creator kinds (e.g. INFLUENCER vs THEME_PAGE). Omit
-   * for no filter.
+   * Include individual creators, theme pages or both.
    */
   creator_kinds?: Array<'INFLUENCER' | 'THEME_PAGE'>;
 
   /**
-   * Additional filters
+   * Audience size, engagement and verification requirements
    */
   filters?: SearchCreateParams.Filters;
 
   /**
-   * Maximum results to return. Start with 5 for a small trial; default is 25.
+   * Maximum creators to return. This sets the search cost ceiling.
    */
   limit?: number;
 
@@ -313,7 +296,7 @@ export interface SearchCreateParams {
 
 export namespace SearchCreateParams {
   /**
-   * Additional filters
+   * Audience size, engagement and verification requirements
    */
   export interface Filters {
     /**

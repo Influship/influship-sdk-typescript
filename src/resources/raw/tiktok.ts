@@ -11,14 +11,7 @@ import { path } from '../../internal/utils/path';
  */
 export class Tiktok extends APIResource {
   /**
-   * Fetch a sound by its TikTok clip ID. Unknown fields are null. Download audio and
-   * cover URLs promptly.
-   *
-   * For `503 service_unavailable`, honor `Retry-After` when present and use
-   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
-   * Check
-   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
-   * before retrying a paid call.
+   * Look up a sound by clip ID. Audio and cover URLs expire.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
@@ -34,14 +27,7 @@ export class Tiktok extends APIResource {
   }
 
   /**
-   * Fetch a normalized TikTok profile with current identity, biography,
-   * verification, and audience metrics.
-   *
-   * For `503 service_unavailable`, honor `Retry-After` when present and use
-   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
-   * Check
-   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
-   * before retrying a paid call.
+   * Look up a TikTok account by username, with or without the leading `@`.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
@@ -57,14 +43,8 @@ export class Tiktok extends APIResource {
   }
 
   /**
-   * Fetch a TikTok video and its engagement metrics. Correct invalid URLs on
-   * HTTP 400. Download signed media promptly.
-   *
-   * For `503 service_unavailable`, honor `Retry-After` when present and use
-   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
-   * Check
-   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
-   * before retrying a paid call.
+   * Fetch a TikTok video and its engagement metrics from a video or share URL.
+   * Signed media links expire.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
@@ -80,15 +60,8 @@ export class Tiktok extends APIResource {
   }
 
   /**
-   * Read existing captions without generating a transcript. Missing captions return
-   * `transcript_not_available`. Successful cached results are charged at the
-   * ordinary rate.
-   *
-   * For `503 service_unavailable`, honor `Retry-After` when present and use
-   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
-   * Check
-   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
-   * before retrying a paid call.
+   * Read existing captions. If none exist, the API returns
+   * `transcript_not_available`.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
@@ -107,14 +80,8 @@ export class Tiktok extends APIResource {
   }
 
   /**
-   * Fetch or generate a normalized TikTok transcript with plain text and timestamped
-   * segments. The detected-language transcript is reused on later requests.
-   *
-   * For `503 service_unavailable`, honor `Retry-After` when present and use
-   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
-   * Check
-   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
-   * before retrying a paid call.
+   * Get transcript text and timed segments. Subsequent requests reuse the transcript
+   * in the detected language.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
@@ -135,16 +102,8 @@ export class Tiktok extends APIResource {
   }
 
   /**
-   * Process up to 10 video URLs with ordered per-item results. Choose `auto`
-   * (default) or `captions` (existing captions only). API-key and OAuth billing
-   * counts successful items only. x402 and MPP quote all requested items. Settled
-   * payments are final, even if all items fail.
-   *
-   * For `503 service_unavailable`, honor `Retry-After` when present and use
-   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
-   * Check
-   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
-   * before retrying a paid call.
+   * Transcribe up to 10 videos in input order. Set `mode` to `captions` to use
+   * existing captions only.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
@@ -167,16 +126,7 @@ export class Tiktok extends APIResource {
   }
 
   /**
-   * Fetch up to 20 video URLs with ordered per-item results. Duplicate entries
-   * remain distinct requested items. API-key and OAuth billing counts successful
-   * items only. x402 and MPP quote all requested items. Settled payments are final,
-   * even if all items fail.
-   *
-   * For `503 service_unavailable`, honor `Retry-After` when present and use
-   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
-   * Check
-   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
-   * before retrying a paid call.
+   * Fetch up to 20 videos in input order. Repeated URLs count as separate entries.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
@@ -194,14 +144,8 @@ export class Tiktok extends APIResource {
   }
 
   /**
-   * Fetch one cursor-paginated page of replies to a numeric parent comment ID. Use
-   * the same video URL and comment ID with `data.next_cursor`.
-   *
-   * For `503 service_unavailable`, honor `Retry-After` when present and use
-   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
-   * Check
-   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
-   * before retrying a paid call.
+   * Use the video URL and the parent `comment_id` from the
+   * [comments response](https://docs.influship.com/api-reference/live-scraping/list-live-tiktok-video-comments).
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
@@ -223,16 +167,7 @@ export class Tiktok extends APIResource {
   }
 
   /**
-   * Fetch one page of videos under a hashtag, supplied without #. Pass
-   * `data.next_cursor` unchanged with the same hashtag. Duplicate results are
-   * preserved. Each successful page, including an empty page, is charged once. Media
-   * links are temporary.
-   *
-   * For `503 service_unavailable`, honor `Retry-After` when present and use
-   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
-   * Check
-   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
-   * before retrying a paid call.
+   * Find videos by hashtag. Omit the leading `#`.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
@@ -251,16 +186,7 @@ export class Tiktok extends APIResource {
   }
 
   /**
-   * Fetch one page of TikTok videos using a sound clip, identified by `music_id`.
-   * Pass `data.next_cursor` unchanged with the same `music_id`. Duplicate results
-   * are preserved. Each successful page, including an empty page, is charged once.
-   * Media links are temporary.
-   *
-   * For `503 service_unavailable`, honor `Retry-After` when present and use
-   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
-   * Check
-   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
-   * before retrying a paid call.
+   * Find videos that use the same TikTok sound. Pass its `music_id`.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
@@ -279,14 +205,9 @@ export class Tiktok extends APIResource {
   }
 
   /**
-   * Fetch one cursor-paginated page of normalized TikTok videos. Signed media URLs
-   * are temporary and should be downloaded promptly.
-   *
-   * For `503 service_unavailable`, honor `Retry-After` when present and use
-   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
-   * Check
-   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
-   * before retrying a paid call.
+   * List one page of videos from a TikTok profile.
+   * [Continue](https://docs.influship.com/guides/tiktok-live-data#pagination) with
+   * `data.next_cursor` and the same sort order.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
@@ -306,13 +227,8 @@ export class Tiktok extends APIResource {
   }
 
   /**
-   * Fetch one cursor-paginated page of normalized comments for a TikTok video URL.
-   *
-   * For `503 service_unavailable`, honor `Retry-After` when present and use
-   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
-   * Check
-   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
-   * before retrying a paid call.
+   * List one page of comments for a TikTok video. Use the same URL when passing a
+   * cursor.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
@@ -331,15 +247,7 @@ export class Tiktok extends APIResource {
   }
 
   /**
-   * Fetch one page of TikTok user search results. Unknown profile fields are null.
-   * Pass `data.next_cursor` unchanged with the same query. A successful page is
-   * charged once, including an empty page.
-   *
-   * For `503 service_unavailable`, honor `Retry-After` when present and use
-   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
-   * Check
-   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
-   * before retrying a paid call.
+   * Search for TikTok accounts. Keep the same query when using `data.next_cursor`.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
@@ -358,16 +266,9 @@ export class Tiktok extends APIResource {
   }
 
   /**
-   * Fetch one relevance-ordered page of TikTok videos matching a query. Pass
-   * `data.next_cursor` unchanged with the same query. Duplicate results are
-   * preserved. Each successful page, including an empty page, is charged once. Media
-   * links are temporary.
-   *
-   * For `503 service_unavailable`, honor `Retry-After` when present and use
-   * [bounded retries](https://docs.influship.com/guides/error-handling#bounded-retries).
-   * Check
-   * [payment settlement](https://docs.influship.com/guides/live-platform-data#billing-and-retries)
-   * before retrying a paid call.
+   * Search TikTok videos by relevance.
+   * [Pages](https://docs.influship.com/guides/tiktok-live-data#pagination) can
+   * contain duplicates.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#tiktok-live-data)
    *
