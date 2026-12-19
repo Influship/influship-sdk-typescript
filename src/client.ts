@@ -811,11 +811,11 @@ export class Influship {
    */
   health: API.Health = new API.Health(this);
   /**
-   * Find, retrieve and score Instagram creators. A creator can have multiple linked profiles.
+   * Find, retrieve and score creators on Instagram, TikTok and YouTube. A creator can have multiple linked profiles.
    */
   creators: API.Creators = new API.Creators(this);
   /**
-   * Find Instagram creators from a brief, reopen a search and submit feedback.
+   * Find creators on Instagram, TikTok and YouTube from a brief, reopen a search and submit feedback.
    */
   search: API.Search = new API.Search(this);
   /**

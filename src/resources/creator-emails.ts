@@ -9,7 +9,8 @@ import { RequestOptions } from '../internal/request-options';
  */
 export class CreatorEmails extends APIResource {
   /**
-   * Find known email addresses by creator ID or Instagram username.
+   * Find known email addresses by creator ID or a platform and handle. YouTube also
+   * accepts case-sensitive channel IDs.
    * [Validation status](https://docs.influship.com/guides/lookup-creator-emails#choose-how-to-use-an-address)
    * is reported per address.
    *
@@ -136,7 +137,7 @@ export namespace CreatorEmailLookupResponse {
         /**
          * Social platform for handle-based lookup
          */
-        platform: 'instagram';
+        platform: 'instagram' | 'tiktok' | 'youtube';
 
         /**
          * Social username for handle-based lookup
@@ -174,7 +175,7 @@ export namespace CreatorEmailLookupParams {
     /**
      * Social platform for handle-based lookup
      */
-    platform: 'instagram';
+    platform: 'instagram' | 'tiktok' | 'youtube';
 
     /**
      * Social username for handle-based lookup

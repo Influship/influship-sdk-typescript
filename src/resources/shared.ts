@@ -57,7 +57,7 @@ export interface ProfileSummary {
   /**
    * Social media platform
    */
-  platform: 'instagram';
+  platform: 'instagram' | 'tiktok' | 'youtube';
 
   /**
    * Profile URL

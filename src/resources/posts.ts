@@ -9,7 +9,7 @@ import { RequestOptions } from '../internal/request-options';
  */
 export class Posts extends APIResource {
   /**
-   * Use `creator_id` for all linked Instagram accounts, or `platform` and `username`
+   * Use `creator_id` for all linked public accounts, or `platform` and `username`
    * for one account. Keep `sort` fixed when
    * [paging](https://docs.influship.com/guides/pagination#posts-pagination).
    *
@@ -67,7 +67,7 @@ export interface PostListResponse {
   /**
    * Social media platform
    */
-  platform: 'instagram';
+  platform: 'instagram' | 'tiktok' | 'youtube';
 
   /**
    * Platform-specific post ID
@@ -204,7 +204,7 @@ export interface PostListParams extends QueryCursorParams {
   /**
    * Platform (required with username)
    */
-  platform?: 'instagram';
+  platform?: 'instagram' | 'tiktok' | 'youtube';
 
   /**
    * Sort order

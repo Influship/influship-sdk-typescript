@@ -50,6 +50,7 @@ describe('resource creators', () => {
       q: 'fitness',
       limit: 5,
       platform: 'instagram',
+      platforms: 'youtube,tiktok',
       scope: 'all_platforms',
     });
   });
@@ -84,6 +85,7 @@ describe('resource creators', () => {
         verified: true,
       },
       limit: 5,
+      platforms: ['instagram'],
     });
   });
 

@@ -8,11 +8,11 @@ import { RequestOptions } from '../internal/request-options';
 import { path } from '../internal/utils/path';
 
 /**
- * Find, retrieve and score Instagram creators. A creator can have multiple linked profiles.
+ * Find, retrieve and score creators on Instagram, TikTok and YouTube. A creator can have multiple linked profiles.
  */
 export class Creators extends APIResource {
   /**
-   * Add `include=profiles` for linked Instagram accounts and metrics.
+   * Add `include=profiles` for all linked public accounts and metrics.
    * [Pending imports](https://docs.influship.com/guides/ingest-creators-on-demand)
    * return `202` at no charge. Wait for `Retry-After` before polling again.
    *
@@ -34,7 +34,8 @@ export class Creators extends APIResource {
   }
 
   /**
-   * Find a creator ID from a partial name or Instagram username.
+   * Find a creator ID from a name, handle or case-sensitive YouTube channel ID.
+   * Select a platform to narrow the matches.
    *
    * **Pricing**: 0.05 credits per request ($0.0005)
    *
@@ -53,9 +54,9 @@ export class Creators extends APIResource {
   }
 
   /**
-   * Rank Instagram creators by similarity to 1–10
+   * Rank creators by similarity to 1–10
    * [weighted seeds](https://docs.influship.com/concepts/lookalikes). Each seed can
-   * be a creator ID or an Instagram username.
+   * be a creator ID or a platform and handle. You can also use a YouTube channel ID.
    *
    * **Pricing**: 1.5 credits per creator returned ($0.015)
    *
@@ -247,7 +248,7 @@ export namespace CreatorAutocompleteResponse {
       /**
        * Social media platform
        */
-      platform: 'instagram';
+      platform: 'instagram' | 'tiktok' | 'youtube';
 
       username: string;
     }
@@ -316,7 +317,7 @@ export namespace CreatorMatchResponse {
       /**
        * Social media platform
        */
-      platform?: 'instagram';
+      platform?: 'instagram' | 'tiktok' | 'youtube';
 
       username?: string;
     }
@@ -408,9 +409,15 @@ export interface CreatorAutocompleteParams {
   limit?: number;
 
   /**
-   * Filter by platform
+   * Filter by a single platform. Use platforms for a set.
    */
-  platform?: 'instagram';
+  platform?: 'instagram' | 'tiktok' | 'youtube';
+
+  /**
+   * Comma-separated subset of instagram, tiktok and youtube. Omit platform when
+   * using this field.
+   */
+  platforms?: string;
 
   /**
    * Use creator_only or matched_platforms to exclude creators without a matching
@@ -429,6 +436,11 @@ export interface CreatorLookalikeParams extends BodyCursorParams {
    * Additional filters
    */
   filters?: CreatorLookalikeParams.Filters;
+
+  /**
+   * Limit results to these platforms. Seeds can belong to any platform.
+   */
+  platforms?: Array<'instagram' | 'tiktok' | 'youtube'>;
 }
 
 export namespace CreatorLookalikeParams {
@@ -444,7 +456,7 @@ export namespace CreatorLookalikeParams {
     /**
      * Platform (required with username)
      */
-    platform?: 'instagram';
+    platform?: 'instagram' | 'tiktok' | 'youtube';
 
     /**
      * Username (required with platform)
@@ -535,7 +547,7 @@ export namespace CreatorMatchParams {
     /**
      * Platform (required with username)
      */
-    platform?: 'instagram';
+    platform?: 'instagram' | 'tiktok' | 'youtube';
 
     /**
      * Username (required with platform)

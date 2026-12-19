@@ -9,11 +9,13 @@ import { RequestOptions } from '../internal/request-options';
 import { path } from '../internal/utils/path';
 
 /**
- * Find Instagram creators from a brief, reopen a search and submit feedback.
+ * Find creators on Instagram, TikTok and YouTube from a brief, reopen a search and submit feedback.
  */
 export class Search extends APIResource {
   /**
-   * Find Instagram creators who match a brief. Use `search_id` to
+   * Find creators who match a brief. Select one or more platforms to limit results.
+   * A creator with several matching accounts appears once, with the largest eligible
+   * account first. Use `search_id` to
    * [reopen the results](https://docs.influship.com/api-reference/search/get-search-results-page)
    * for free.
    *
@@ -291,7 +293,7 @@ export interface SearchCreateParams {
   /**
    * Filter results to specific platforms
    */
-  platforms?: Array<'instagram'>;
+  platforms?: Array<'instagram' | 'tiktok' | 'youtube'>;
 }
 
 export namespace SearchCreateParams {

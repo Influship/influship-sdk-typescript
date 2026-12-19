@@ -10,8 +10,8 @@ import { path } from '../internal/utils/path';
  */
 export class Profiles extends APIResource {
   /**
-   * Look up an indexed Instagram account by username. For current posts, use the
-   * [live profile](https://docs.influship.com/api-reference/live-scraping/get-live-instagram-profile).
+   * Look up an indexed Instagram, TikTok or YouTube account by handle. A bare
+   * YouTube channel ID is case-sensitive.
    *
    * **Pricing**: 0.1 credits per request ($0.001)
    *
@@ -29,7 +29,8 @@ export class Profiles extends APIResource {
   }
 
   /**
-   * Resolve up to 100 Instagram handles.
+   * Resolve up to 100 public account references across Instagram, TikTok and
+   * YouTube.
    * [Import missing handles](https://docs.influship.com/guides/ingest-creators-on-demand)
    * from `not_found`.
    *
@@ -72,9 +73,10 @@ export interface ProfileActivity {
  */
 export interface ProfileGrowth {
   /**
-   * Follower growth percentage over 30 days (e.g. 2.5 means +2.5%)
+   * Follower or subscriber growth over 30 days in percent. Null means no reliable
+   * baseline. Zero means no change.
    */
-  followers_30d_pct: number;
+  followers_30d_pct: number | null;
 }
 
 /**
@@ -84,12 +86,12 @@ export interface ProfileMetrics {
   /**
    * Average comments on recent posts
    */
-  avg_comments_recent: number;
+  avg_comments_recent: number | null;
 
   /**
    * Average likes on recent posts
    */
-  avg_likes_recent: number;
+  avg_likes_recent: number | null;
 
   /**
    * Average views on recent posts (for video content)
@@ -109,22 +111,22 @@ export interface ProfileMetrics {
   /**
    * Following count
    */
-  following: number;
+  following: number | null;
 
   /**
    * Total post count
    */
-  posts: number;
+  posts: number | null;
 
   /**
    * Posts in the last 30 days
    */
-  posts_last_30d: number;
+  posts_last_30d: number | null;
 
   /**
    * Average posts per week
    */
-  posts_per_week: number;
+  posts_per_week: number | null;
 }
 
 /**
@@ -204,7 +206,7 @@ export interface ProfileResponseData {
   /**
    * Social media platform
    */
-  platform: 'instagram';
+  platform: 'instagram' | 'tiktok' | 'youtube';
 
   /**
    * Listed pronouns
@@ -252,7 +254,7 @@ export namespace ProfileLookupResponse {
     /**
      * Social media platform
      */
-    platform: 'instagram';
+    platform: 'instagram' | 'tiktok' | 'youtube';
 
     username: string;
   }
@@ -277,10 +279,10 @@ export namespace ProfileLookupParams {
     /**
      * Social media platform
      */
-    platform: 'instagram';
+    platform: 'instagram' | 'tiktok' | 'youtube';
 
     /**
-     * Username to lookup
+     * Public handle or exact YouTube channel ID
      */
     username: string;
   }
