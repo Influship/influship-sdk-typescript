@@ -79,7 +79,7 @@ describe('resource youtube', () => {
     await expect(
       client.raw.youtube.getTranscript(
         'dQw4w9WgXcQ',
-        { language: 'en' },
+        { include_source: 'true', language: 'en' },
         { path: '/_stainless_unknown_path' },
       ),
     ).rejects.toThrow(Influship.NotFoundError);

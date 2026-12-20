@@ -433,6 +433,8 @@ export namespace YoutubeGetTranscriptResponse {
      * Total word count
      */
     word_count: number;
+
+    native_source?: Data.NativeSource;
   }
 
   export namespace Data {
@@ -451,6 +453,44 @@ export namespace YoutubeGetTranscriptResponse {
        * Human-readable language name
        */
       name: string;
+    }
+
+    export interface NativeSource {
+      availability: string | null;
+
+      categories: Array<string>;
+
+      channel_handle: string | null;
+
+      channel_id: string | null;
+
+      channel_name: string | null;
+
+      comment_count: number | null;
+
+      description: string;
+
+      duration_seconds: number | null;
+
+      language: string;
+
+      like_count: number | null;
+
+      live_status: string | null;
+
+      published_at: string | null;
+
+      published_date: string | null;
+
+      tags: Array<string>;
+
+      thumbnail_url: string | null;
+
+      track: 'uploaded' | 'original_auto';
+
+      video_id: string;
+
+      view_count: number | null;
     }
   }
 }
@@ -719,6 +759,11 @@ export interface YoutubeGetChannelTranscriptsParams {
 }
 
 export interface YoutubeGetTranscriptParams {
+  /**
+   * Include source metadata when the English caption track can be verified.
+   */
+  include_source?: 'true' | 'false';
+
   /**
    * Caption language code, such as `en` or `pt-BR`, or `auto` for the best English
    * track
