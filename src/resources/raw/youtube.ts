@@ -32,8 +32,10 @@ export class Youtube extends APIResource {
   }
 
   /**
-   * Fetch captions for up to 20 videos. `data.items` includes failures.
-   * `data.transcripts_fetched` counts successful transcripts.
+   * Fetch captions for up to 20 videos. Each request checks the current video list.
+   * `data.scraped_at` applies to the list. Individual captions can be up to 24 hours
+   * old. `data.items` includes failures. `data.transcripts_fetched` counts
+   * successful transcripts.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#youtube-live-data)
    *
@@ -55,7 +57,8 @@ export class Youtube extends APIResource {
 
   /**
    * Read `data.full_text` for plain text or `data.transcript` for segments timed in
-   * seconds. For `content_not_ready`,
+   * seconds. Captions can be up to 24 hours old. `data.scraped_at` gives the
+   * original capture time. For `content_not_ready`,
    * [wait five minutes](https://docs.influship.com/guides/youtube-live-data#caption-availability-and-retries)
    * before retrying.
    *
