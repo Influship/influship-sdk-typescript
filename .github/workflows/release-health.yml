@@ -1,0 +1,86 @@
+name: Release health
+
+# Promotion needs green CI, but new advisories can break CI without any push and
+# nobody is told. Check daily, and keep one issue open while releases are blocked
+# or merged SDK changes are waiting too long to be published.
+on:
+  schedule:
+    - cron: '23 8 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  actions: read
+  contents: read
+  issues: write
+
+concurrency:
+  group: release-health
+  cancel-in-progress: false
+
+env:
+  ISSUE_TITLE: 'SDK releases need attention'
+  MAX_UNRELEASED_DAYS: '14'
+
+jobs:
+  check:
+    if: github.repository == 'Influship/influship-sdk-typescript-staging' && github.ref == 'refs/heads/main'
+    runs-on: ${{ vars.STLC_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+        with:
+          version: '10.30.1'
+
+      - name: Check CI, dependencies and unreleased changes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PRODUCTION_URL: https://github.com/Influship/influship-sdk-typescript.git
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/report.md"
+          : > "$report"
+
+          conclusion=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --branch main --status completed --limit 1 --json conclusion --jq '.[0].conclusion // "missing"')
+          if [ "$conclusion" != success ]; then
+            echo "- The latest CI run on main is \`$conclusion\`. Promote SDKs refuses to run until it passes." >> "$report"
+          fi
+
+          if ! pnpm audit --prod --audit-level=high; then
+            echo "- The production dependency audit fails, so the next CI run on main will too." >> "$report"
+          fi
+
+          # Public repo, so blank the staging credential that checkout persisted.
+          git -c "http.https://github.com/.extraheader=" fetch -q "$PRODUCTION_URL" main
+          oldest=$(git log --reverse --format=%ct FETCH_HEAD..HEAD | sed -n 1p)
+          if [ -n "$oldest" ]; then
+            days=$(( ($(date +%s) - oldest) / 86400 ))
+            count=$(git rev-list --count FETCH_HEAD..HEAD)
+            if [ "$days" -ge "$MAX_UNRELEASED_DAYS" ]; then
+              echo "- $count commits are unreleased. The oldest has waited $days days." >> "$report"
+            fi
+          fi
+
+          cat "$report" >> "$GITHUB_STEP_SUMMARY"
+          issue=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$ISSUE_TITLE\" in:title" --json number,title --jq 'map(select(.title == env.ISSUE_TITLE))[0].number // empty')
+
+          if [ -s "$report" ]; then
+            if [ -n "$issue" ]; then
+              gh issue edit "$issue" --repo "$GITHUB_REPOSITORY" --body-file "$report"
+            else
+              gh issue create --repo "$GITHUB_REPOSITORY" --title "$ISSUE_TITLE" --body-file "$report"
+            fi
+            echo "::error title=SDK releases need attention::see the step summary"
+            exit 1
+          fi
+
+          if [ -n "$issue" ]; then
+            gh issue close "$issue" --repo "$GITHUB_REPOSITORY" --comment "All release health checks pass."
+          fi
