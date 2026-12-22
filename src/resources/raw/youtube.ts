@@ -59,7 +59,7 @@ export class Youtube extends APIResource {
    * seconds. `data.scraped_at` gives the original capture time. For
    * `content_not_ready`,
    * [wait five minutes](https://docs.influship.com/guides/youtube-live-data#caption-availability-and-retries)
-   * before retrying.
+   * before retrying. Stop on `region_restricted` or `members_only`.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#youtube-live-data)
    *
