@@ -1,5 +1,30 @@
 # Changelog
 
+## [0.23.0](https://github.com/Influship/influship-sdk-typescript/compare/v0.22.1...v0.23.0) (2026-12-22)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** support TikTok and YouTube across search, profiles, posts and creator lookups
+* **mcp:** metrics the API cannot observe are now typed as nullable, including profile, Instagram, TikTok and YouTube counts. Handle null before using them as numbers.
+
+### Features
+
+* **api:** support TikTok and YouTube across search, profiles, posts and creator lookups ([2a2c0c6](https://github.com/Influship/influship-sdk-typescript/commit/2a2c0c602e8397f1d8fa9790a1b9d593917913e2))
+* **instagram:** expose carousel, share, save and coauthor fields on posts ([2a2c0c6](https://github.com/Influship/influship-sdk-typescript/commit/2a2c0c602e8397f1d8fa9790a1b9d593917913e2))
+* **youtube:** return caption source details with include_source ([2a2c0c6](https://github.com/Influship/influship-sdk-typescript/commit/2a2c0c602e8397f1d8fa9790a1b9d593917913e2))
+
+
+### Bug Fixes
+
+* complete Instagram media validation and website-first profile acquisition ([217416e](https://github.com/Influship/influship-sdk-typescript/commit/217416e407080a7406b5570edecf6a680e334279))
+* enforce creator and synthesis platform boundaries ([b9622f1](https://github.com/Influship/influship-sdk-typescript/commit/b9622f17aaa89278f2f04c4d97e8fc5edcc1a432))
+* keep public profiles when engagement is unknown ([1da8acd](https://github.com/Influship/influship-sdk-typescript/commit/1da8acd46817b64bc5e982c3785d96fc036384d7))
+* **match:** stable decisions, honest placeholders, grounded reasons ([e5a2125](https://github.com/Influship/influship-sdk-typescript/commit/e5a212587e5e2d1ef37d142a6b602eed1286cbb8))
+* **mcp:** clear vulnerable dependencies and dead VS Code install links ([#7](https://github.com/Influship/influship-sdk-typescript/issues/7)) ([2a2c0c6](https://github.com/Influship/influship-sdk-typescript/commit/2a2c0c602e8397f1d8fa9790a1b9d593917913e2))
+* recover complete Instagram website media with bounded retries ([322071d](https://github.com/Influship/influship-sdk-typescript/commit/322071d9558d58344ea49046408da76607942106))
+* **scraper:** preserve acquisition integrity and alert contract changes ([220a47c](https://github.com/Influship/influship-sdk-typescript/commit/220a47c798f7f5b6dd3fca5ed31e8fa528d74041))
+
 ## [0.22.1](https://github.com/Influship/influship-sdk-typescript/compare/v0.22.0...v0.22.1) (2026-10-05)
 
 
