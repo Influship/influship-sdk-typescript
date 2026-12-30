@@ -39,6 +39,7 @@ export type RequestOptions = {
   /**
    * The maximum number of times that the client will retry a request in case of a
    * temporary failure, like a network error or a 5XX error from the server.
+   * POST requests are never retried automatically, even if maxRetries is set.
    *
    * @default 2
    */

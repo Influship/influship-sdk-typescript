@@ -99,23 +99,20 @@ Error codes are as follows:
 
 ### Retries
 
-Certain errors will be automatically retried 2 times by default, with a short exponential backoff.
-Connection errors (for example, due to a network connectivity problem), 408 Request Timeout, 409 Conflict,
-429 Rate Limit, and >=500 Internal errors will all be retried by default.
+The SDK sends each POST once, including searches, creator matches, and lookalike pages.
+A lost response or timeout can mean the server already completed and billed the request.
+Check usage before submitting it again. This also applies to custom POSTs and takes
+precedence over both client and per-request `maxRetries` settings.
 
-You can use the `maxRetries` option to configure or disable this:
+For other methods, the SDK retries connection errors, timeouts, HTTP 408, 409, 429,
+and 5xx responses twice by default with a short exponential backoff.
 
-<!-- prettier-ignore -->
+You can use `maxRetries` to change the retry limit for those requests.
+
 ```js
-// Configure the default for all requests:
-const client = new Influship({
-  maxRetries: 0, // default is 2
-});
+const client = new Influship({ maxRetries: 0 });
 
-// Or, configure per-request:
-await client.search.create({ query: 'fitness influencers in Los Angeles', limit: 5 }, {
-  maxRetries: 5,
-});
+await client.health.check({ maxRetries: 2 });
 ```
 
 ### Timeouts
@@ -137,7 +134,7 @@ await client.search.create({ query: 'fitness influencers in Los Angeles', limit:
 
 On timeout, an `APIConnectionTimeoutError` is thrown.
 
-Note that requests which time out will be [retried twice by default](#retries).
+Timed-out POST requests are never [retried automatically](#retries).
 
 ## Auto-pagination
 
@@ -260,7 +257,7 @@ endpoints, params, or response properties, the library can still be used.
 #### Undocumented endpoints
 
 To make requests to undocumented endpoints, you can use `client.get`, `client.post`, and other HTTP verbs.
-Options on the client, such as retries, will be respected when making these requests.
+Custom requests follow the same [retry rules](#retries) as the built-in methods.
 
 ```ts
 await client.post('/some/path', {

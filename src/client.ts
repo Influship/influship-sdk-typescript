@@ -117,6 +117,7 @@ export interface ClientOptions {
   /**
    * The maximum number of times that the client will retry a request in case of a
    * temporary failure, like a network error or a 5XX error from the server.
+   * POST requests are never retried automatically, even if maxRetries is set.
    *
    * @default 2
    */
@@ -179,7 +180,7 @@ export class Influship {
    * @param {number} [opts.timeout=3.5 minutes] - The maximum amount of time (in milliseconds) the client will wait for a response before timing out.
    * @param {MergedRequestInit} [opts.fetchOptions] - Additional `RequestInit` options to be passed to `fetch` calls.
    * @param {Fetch} [opts.fetch] - Specify a custom `fetch` function implementation.
-   * @param {number} [opts.maxRetries=2] - The maximum number of times the client will retry a request.
+   * @param {number} [opts.maxRetries=2] - Maximum retries for non-POST requests. POST requests are sent once.
    * @param {HeadersLike} opts.defaultHeaders - Default headers to include with every request to the API.
    * @param {Record<string, string | undefined>} opts.defaultQuery - Default query parameters to include with every request to the API.
    */
@@ -388,6 +389,10 @@ export class Influship {
     });
 
     await this.prepareRequest(req, { url, options });
+
+    // A POST can finish and incur a charge before the response is lost.
+    // Check the final method once for both transport and HTTP error retries.
+    if (req.method?.toUpperCase() === 'POST') retriesRemaining = 0;
 
     /** Not an API request ID, just for correlating local log entries. */
     const requestLogID = 'log_' + ((Math.random() * (1 << 24)) | 0).toString(16).padStart(6, '0');
