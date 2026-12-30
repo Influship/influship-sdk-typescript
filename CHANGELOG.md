@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.24.2](https://github.com/Influship/influship-sdk-typescript/compare/v0.24.1...v0.24.2) (2026-12-30)
+
+
+### Bug Fixes
+
+* Disable automatic retries for POST requests, including searches and creator matches. GET retries are unchanged. ([52d9d8e](https://github.com/Influship/influship-sdk-typescript/commit/52d9d8e6b9a586a8482eae0f1b5ebd6273d5c9bc))
+
 ## [0.24.1](https://github.com/Influship/influship-sdk-typescript/compare/v0.24.0...v0.24.1) (2026-12-30)
 
 
