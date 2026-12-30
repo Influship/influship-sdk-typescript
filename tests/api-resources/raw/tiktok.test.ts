@@ -38,6 +38,14 @@ describe('resource tiktok', () => {
   });
 
   // Mock server tests are disabled
+  test.skip('getProfile: request options and params are passed correctly', async () => {
+    // ensure the request options are being passed correctly by passing an invalid HTTP method in order to cause an error
+    await expect(
+      client.raw.tiktok.getProfile('creator', { cache_max_age: '1d' }, { path: '/_stainless_unknown_path' }),
+    ).rejects.toThrow(Influship.NotFoundError);
+  });
+
+  // Mock server tests are disabled
   test.skip('getVideo: only required params', async () => {
     const responsePromise = client.raw.tiktok.getVideo({
       url: 'https://www.tiktok.com/@creator/video/7517114944362499342',
@@ -55,6 +63,7 @@ describe('resource tiktok', () => {
   test.skip('getVideo: required and optional params', async () => {
     const response = await client.raw.tiktok.getVideo({
       url: 'https://www.tiktok.com/@creator/video/7517114944362499342',
+      cache_max_age: '1d',
       region: 'US',
     });
   });

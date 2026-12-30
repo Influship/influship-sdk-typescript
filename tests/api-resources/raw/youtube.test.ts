@@ -26,7 +26,11 @@ describe('resource youtube', () => {
     await expect(
       client.raw.youtube.getChannel(
         '@techreviews',
-        { include_videos: true, video_limit: 12 },
+        {
+          cache_max_age: '1d',
+          include_videos: true,
+          video_limit: 12,
+        },
         { path: '/_stainless_unknown_path' },
       ),
     ).rejects.toThrow(Influship.NotFoundError);

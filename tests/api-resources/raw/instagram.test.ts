@@ -21,6 +21,18 @@ describe('resource instagram', () => {
   });
 
   // Mock server tests are disabled
+  test.skip('getPost: request options and params are passed correctly', async () => {
+    // ensure the request options are being passed correctly by passing an invalid HTTP method in order to cause an error
+    await expect(
+      client.raw.instagram.getPost(
+        'C0ABC123xyz',
+        { cache_max_age: '1d' },
+        { path: '/_stainless_unknown_path' },
+      ),
+    ).rejects.toThrow(Influship.NotFoundError);
+  });
+
+  // Mock server tests are disabled
   test.skip('getPosts: only required params', async () => {
     const responsePromise = client.raw.instagram.getPosts({ shortcodes: ['C0ABC123xyz', 'D1DEF456uvw'] });
     const rawResponse = await responsePromise.asResponse();

@@ -6,6 +6,7 @@ import * as Shared from '../shared';
 import { APIPromise } from '../../core/api-promise';
 import { RequestOptions } from '../../internal/request-options';
 import { path } from '../../internal/utils/path';
+import { rawReadOptions } from '../../lib/raw-read-options';
 
 /**
  * Research Instagram, TikTok, and YouTube profiles, content, metrics, and transcripts with live platform endpoints.
@@ -26,8 +27,12 @@ export class Instagram extends APIResource {
    * );
    * ```
    */
-  getPost(shortcode: string, options?: RequestOptions): APIPromise<InstagramGetPostResponse> {
-    return this._client.get(path`/v1/raw/instagram/post/${shortcode}`, options);
+  getPost(
+    shortcode: string,
+    query: InstagramGetPostParams | RequestOptions | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<InstagramGetPostResponse> {
+    return this._client.get(path`/v1/raw/instagram/post/${shortcode}`, rawReadOptions(query, options));
   }
 
   /**
@@ -503,6 +508,17 @@ export namespace InstagramTranscriptResponse {
  */
 export interface InstagramGetPostResponse {
   data: InstagramSinglePostResponse;
+
+  /**
+   * True for a cached result and false for a live result. Only returned when you set
+   * cache_max_age.
+   */
+  cached?: boolean;
+
+  /**
+   * When the data was collected. Only returned for cached results.
+   */
+  cached_at?: string;
 }
 
 export interface InstagramGetPostsResponse {
@@ -920,6 +936,15 @@ export namespace InstagramListProfilePostsResponse {
   }
 }
 
+export interface InstagramGetPostParams {
+  /**
+   * Live by default. The default may change. Set `0` to always fetch live data or
+   * choose the maximum age you accept, such as `1d` for 24 hours. Cached and live
+   * results cost the same.
+   */
+  cache_max_age?: '0' | '1d' | '3d' | '7d' | '14d' | '30d';
+}
+
 export interface InstagramGetPostsParams {
   /**
    * Instagram post shortcodes from /p/, /reel/, or /tv/ URLs
@@ -983,6 +1008,7 @@ export declare namespace Instagram {
     type InstagramGetTranscriptResponse as InstagramGetTranscriptResponse,
     type InstagramGetTranscriptsResponse as InstagramGetTranscriptsResponse,
     type InstagramListProfilePostsResponse as InstagramListProfilePostsResponse,
+    type InstagramGetPostParams as InstagramGetPostParams,
     type InstagramGetPostsParams as InstagramGetPostsParams,
     type InstagramGetProfileParams as InstagramGetProfileParams,
     type InstagramGetTranscriptParams as InstagramGetTranscriptParams,

@@ -4,6 +4,7 @@ import { APIResource } from '../../core/resource';
 import * as InstagramAPI from './instagram';
 import {
   Instagram,
+  InstagramGetPostParams,
   InstagramGetPostResponse,
   InstagramGetPostsParams,
   InstagramGetPostsResponse,
@@ -25,6 +26,7 @@ import {
   Tiktok,
   TiktokGetMusicParams,
   TiktokGetMusicResponse,
+  TiktokGetProfileParams,
   TiktokGetProfileResponse,
   TiktokGetVideoCaptionsParams,
   TiktokGetVideoCaptionsResponse,
@@ -94,6 +96,7 @@ export declare namespace Raw {
     type InstagramGetTranscriptResponse as InstagramGetTranscriptResponse,
     type InstagramGetTranscriptsResponse as InstagramGetTranscriptsResponse,
     type InstagramListProfilePostsResponse as InstagramListProfilePostsResponse,
+    type InstagramGetPostParams as InstagramGetPostParams,
     type InstagramGetPostsParams as InstagramGetPostsParams,
     type InstagramGetProfileParams as InstagramGetProfileParams,
     type InstagramGetTranscriptParams as InstagramGetTranscriptParams,
@@ -141,6 +144,7 @@ export declare namespace Raw {
     type TiktokSearchUsersResponse as TiktokSearchUsersResponse,
     type TiktokSearchVideosResponse as TiktokSearchVideosResponse,
     type TiktokGetMusicParams as TiktokGetMusicParams,
+    type TiktokGetProfileParams as TiktokGetProfileParams,
     type TiktokGetVideoParams as TiktokGetVideoParams,
     type TiktokGetVideoCaptionsParams as TiktokGetVideoCaptionsParams,
     type TiktokGetVideoTranscriptParams as TiktokGetVideoTranscriptParams,

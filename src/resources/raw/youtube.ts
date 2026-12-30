@@ -148,6 +148,17 @@ export interface TranscriptSegment {
 
 export interface YoutubeGetChannelResponse {
   data: YoutubeGetChannelResponse.Data;
+
+  /**
+   * True for a cached result and false for a live result. Only returned when you set
+   * cache_max_age.
+   */
+  cached?: boolean;
+
+  /**
+   * When the data was collected. Only returned for cached results.
+   */
+  cached_at?: string;
 }
 
 export namespace YoutubeGetChannelResponse {
@@ -727,6 +738,13 @@ export namespace YoutubeTypeaheadResponse {
 }
 
 export interface YoutubeGetChannelParams {
+  /**
+   * Live by default. The default may change. Set `0` to always fetch live data or
+   * choose the maximum age you accept, such as `1d` for 24 hours. Cached and live
+   * results cost the same.
+   */
+  cache_max_age?: '0' | '1d' | '3d' | '7d' | '14d' | '30d';
+
   /**
    * Include recent videos in response
    */

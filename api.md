@@ -98,7 +98,7 @@ Types:
 
 Methods:
 
-- <code title="get /v1/raw/instagram/post/{shortcode}">client.raw.instagram.<a href="./src/resources/raw/instagram.ts">getPost</a>(shortcode) -> InstagramGetPostResponse</code>
+- <code title="get /v1/raw/instagram/post/{shortcode}">client.raw.instagram.<a href="./src/resources/raw/instagram.ts">getPost</a>(shortcode, { ...params }) -> InstagramGetPostResponse</code>
 - <code title="post /v1/raw/instagram/posts">client.raw.instagram.<a href="./src/resources/raw/instagram.ts">getPosts</a>({ ...params }) -> InstagramGetPostsResponse</code>
 - <code title="get /v1/raw/instagram/profile/{username}">client.raw.instagram.<a href="./src/resources/raw/instagram.ts">getProfile</a>(username, { ...params }) -> InstagramGetProfileResponse</code>
 - <code title="get /v1/raw/instagram/transcript/{shortcode}">client.raw.instagram.<a href="./src/resources/raw/instagram.ts">getTranscript</a>(shortcode, { ...params }) -> InstagramGetTranscriptResponse</code>
@@ -155,7 +155,7 @@ Types:
 Methods:
 
 - <code title="get /v1/raw/tiktok/music">client.raw.tiktok.<a href="./src/resources/raw/tiktok.ts">getMusic</a>({ ...params }) -> TiktokGetMusicResponse</code>
-- <code title="get /v1/raw/tiktok/profile/{username}">client.raw.tiktok.<a href="./src/resources/raw/tiktok.ts">getProfile</a>(username) -> TiktokGetProfileResponse</code>
+- <code title="get /v1/raw/tiktok/profile/{username}">client.raw.tiktok.<a href="./src/resources/raw/tiktok.ts">getProfile</a>(username, { ...params }) -> TiktokGetProfileResponse</code>
 - <code title="get /v1/raw/tiktok/video">client.raw.tiktok.<a href="./src/resources/raw/tiktok.ts">getVideo</a>({ ...params }) -> TiktokGetVideoResponse</code>
 - <code title="get /v1/raw/tiktok/video/captions">client.raw.tiktok.<a href="./src/resources/raw/tiktok.ts">getVideoCaptions</a>({ ...params }) -> TiktokGetVideoCaptionsResponse</code>
 - <code title="get /v1/raw/tiktok/video/transcript">client.raw.tiktok.<a href="./src/resources/raw/tiktok.ts">getVideoTranscript</a>({ ...params }) -> TiktokGetVideoTranscriptResponse</code>

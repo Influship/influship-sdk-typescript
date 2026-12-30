@@ -5,6 +5,7 @@ import * as TiktokAPI from './tiktok';
 import { APIPromise } from '../../core/api-promise';
 import { RequestOptions } from '../../internal/request-options';
 import { path } from '../../internal/utils/path';
+import { rawReadOptions } from '../../lib/raw-read-options';
 
 /**
  * Research Instagram, TikTok, and YouTube profiles, content, metrics, and transcripts with live platform endpoints.
@@ -38,8 +39,12 @@ export class Tiktok extends APIResource {
    * );
    * ```
    */
-  getProfile(username: string, options?: RequestOptions): APIPromise<TiktokGetProfileResponse> {
-    return this._client.get(path`/v1/raw/tiktok/profile/${username}`, options);
+  getProfile(
+    username: string,
+    query: TiktokGetProfileParams | RequestOptions | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<TiktokGetProfileResponse> {
+    return this._client.get(path`/v1/raw/tiktok/profile/${username}`, rawReadOptions(query, options));
   }
 
   /**
@@ -519,10 +524,32 @@ export namespace TiktokGetMusicResponse {
 
 export interface TiktokGetProfileResponse {
   data: Profile;
+
+  /**
+   * True for a cached result and false for a live result. Only returned when you set
+   * cache_max_age.
+   */
+  cached?: boolean;
+
+  /**
+   * When the data was collected. Only returned for cached results.
+   */
+  cached_at?: string;
 }
 
 export interface TiktokGetVideoResponse {
   data: VideoResponse;
+
+  /**
+   * True for a cached result and false for a live result. Only returned when you set
+   * cache_max_age.
+   */
+  cached?: boolean;
+
+  /**
+   * When the data was collected. Only returned for cached results.
+   */
+  cached_at?: string;
 }
 
 export interface TiktokGetVideoCaptionsResponse {
@@ -846,11 +873,27 @@ export interface TiktokGetMusicParams {
   music_id: string;
 }
 
+export interface TiktokGetProfileParams {
+  /**
+   * Live by default. The default may change. Set `0` to always fetch live data or
+   * choose the maximum age you accept, such as `1d` for 24 hours. Cached and live
+   * results cost the same.
+   */
+  cache_max_age?: '0' | '1d' | '3d' | '7d' | '14d' | '30d';
+}
+
 export interface TiktokGetVideoParams {
   /**
    * HTTPS TikTok video or share URL
    */
   url: string;
+
+  /**
+   * Live by default. The default may change. Set `0` to always fetch live data or
+   * choose the maximum age you accept, such as `1d` for 24 hours. Cached and live
+   * results cost the same.
+   */
+  cache_max_age?: '0' | '1d' | '3d' | '7d' | '14d' | '30d';
 
   /**
    * TikTok resolution region (US only)
@@ -976,6 +1019,7 @@ export declare namespace Tiktok {
     type TiktokSearchUsersResponse as TiktokSearchUsersResponse,
     type TiktokSearchVideosResponse as TiktokSearchVideosResponse,
     type TiktokGetMusicParams as TiktokGetMusicParams,
+    type TiktokGetProfileParams as TiktokGetProfileParams,
     type TiktokGetVideoParams as TiktokGetVideoParams,
     type TiktokGetVideoCaptionsParams as TiktokGetVideoCaptionsParams,
     type TiktokGetVideoTranscriptParams as TiktokGetVideoTranscriptParams,
