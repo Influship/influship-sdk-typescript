@@ -117,11 +117,13 @@ export class Instagram extends APIResource {
    * credentials until `data.has_more` is false. Restart without a cursor after 15
    * minutes or if the grid changes.
    *
-   * Use previews for fast scrolling. Set `include_media=true` on any page for
+   * Use `display_url` for previews. Set `include_media=true` to request
    * [temporary file URLs](https://docs.influship.com/guides/download-instagram-videos#include-media-on-a-page)
-   * at the same page price. This takes longer. Check each post's `media_status`. A
-   * nonempty page with no available files returns an unbilled 503. Omit the flag to
-   * request previews with the same cursor.
+   * at no extra charge. This takes longer. Check each post's `media_status` before
+   * importing. You can keep paging even when no files are available.
+   *
+   * Each successful page costs 0.18 credits, including pages with no file URLs.
+   * Failed requests cost no credits.
    *
    * [See pricing](https://docs.influship.com/concepts/pricing#instagram-live-data)
    *
@@ -964,8 +966,9 @@ export interface InstagramListProfilePostsParams {
   cursor?: string;
 
   /**
-   * Request temporary image, video and carousel URLs for this page. Defaults to
-   * false. This takes longer. Check media_status on each post.
+   * Request temporary image, video and carousel URLs at no extra charge. Defaults to
+   * false. This takes longer. Check media_status on each post. Some or all files may
+   * be unavailable.
    */
   include_media?: boolean;
 }
