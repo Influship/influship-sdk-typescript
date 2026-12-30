@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.24.0](https://github.com/Influship/influship-sdk-typescript/compare/v0.23.0...v0.24.0) (2026-12-30)
+
+
+### Features
+
+* **raw:** list public Instagram posts with cursor pagination and optional media ([61a6719](https://github.com/Influship/influship-sdk-typescript/commit/61a6719b2d2c572eaa2638e3ae15d7d16ea0f8a3))
+
+
+### Chores
+
+* bring the 0.23.0 release back into staging ([357a233](https://github.com/Influship/influship-sdk-typescript/commit/357a233d46b440b5d08917e3a33c3a332d3bb125))
+* bring the 0.23.0 release back into staging ([29bc4f8](https://github.com/Influship/influship-sdk-typescript/commit/29bc4f88ae58d7d41f5425615d28a63d5d977ee5))
+
 ## [0.23.0](https://github.com/Influship/influship-sdk-typescript/compare/v0.22.1...v0.23.0) (2026-12-22)
 
 
