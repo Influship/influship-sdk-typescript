@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.25.0](https://github.com/Influship/influship-sdk-typescript/compare/v0.24.2...v0.25.0) (2026-12-30)
+
+
+### Features
+
+* **raw:** support cache_max_age for TikTok profiles and videos, Instagram posts and YouTube channels ([f374763](https://github.com/Influship/influship-sdk-typescript/commit/f3747631cf22a7728a8fe5cc460e22c41a9d52d5))
+
 ## [0.24.2](https://github.com/Influship/influship-sdk-typescript/compare/v0.24.1...v0.24.2) (2026-12-30)
 
 
