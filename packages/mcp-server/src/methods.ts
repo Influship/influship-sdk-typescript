@@ -107,6 +107,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/v1/raw/instagram/transcripts',
   },
   {
+    clientCallName: 'client.raw.instagram.listProfilePosts',
+    fullyQualifiedName: 'raw.instagram.listProfilePosts',
+    httpMethod: 'get',
+    httpPath: '/v1/raw/instagram/profile/{username}/posts',
+  },
+  {
     clientCallName: 'client.raw.youtube.getChannel',
     fullyQualifiedName: 'raw.youtube.getChannel',
     httpMethod: 'get',

@@ -9,10 +9,12 @@ export {
   type InstagramGetProfileResponse,
   type InstagramGetTranscriptResponse,
   type InstagramGetTranscriptsResponse,
+  type InstagramListProfilePostsResponse,
   type InstagramGetPostsParams,
   type InstagramGetProfileParams,
   type InstagramGetTranscriptParams,
   type InstagramGetTranscriptsParams,
+  type InstagramListProfilePostsParams,
 } from './instagram';
 export { Raw } from './raw';
 export {

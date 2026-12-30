@@ -13,6 +13,8 @@ import {
   InstagramGetTranscriptResponse,
   InstagramGetTranscriptsParams,
   InstagramGetTranscriptsResponse,
+  InstagramListProfilePostsParams,
+  InstagramListProfilePostsResponse,
   InstagramSinglePostResponse,
   InstagramTranscriptResponse,
 } from './instagram';
@@ -91,10 +93,12 @@ export declare namespace Raw {
     type InstagramGetProfileResponse as InstagramGetProfileResponse,
     type InstagramGetTranscriptResponse as InstagramGetTranscriptResponse,
     type InstagramGetTranscriptsResponse as InstagramGetTranscriptsResponse,
+    type InstagramListProfilePostsResponse as InstagramListProfilePostsResponse,
     type InstagramGetPostsParams as InstagramGetPostsParams,
     type InstagramGetProfileParams as InstagramGetProfileParams,
     type InstagramGetTranscriptParams as InstagramGetTranscriptParams,
     type InstagramGetTranscriptsParams as InstagramGetTranscriptsParams,
+    type InstagramListProfilePostsParams as InstagramListProfilePostsParams,
   };
 
   export {

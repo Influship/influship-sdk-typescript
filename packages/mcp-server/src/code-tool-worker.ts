@@ -124,6 +124,7 @@ const fuse = new Fuse(
     'client.raw.instagram.getProfile',
     'client.raw.instagram.getTranscript',
     'client.raw.instagram.getTranscripts',
+    'client.raw.instagram.listProfilePosts',
     'client.raw.youtube.getChannel',
     'client.raw.youtube.getChannelTranscripts',
     'client.raw.youtube.getTranscript',

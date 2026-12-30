@@ -110,6 +110,34 @@ export class Instagram extends APIResource {
   ): APIPromise<InstagramGetTranscriptsResponse> {
     return this._client.post('/v1/raw/instagram/transcripts', { body, ...options });
   }
+
+  /**
+   * Browse up to 12 public posts per page in profile grid order. Pinned posts can
+   * appear first. Pass `data.next_cursor` as `cursor` with the same username and
+   * credentials until `data.has_more` is false. Restart without a cursor after 15
+   * minutes or if the grid changes.
+   *
+   * Use previews for fast scrolling. Set `include_media=true` on any page for
+   * [temporary file URLs](https://docs.influship.com/guides/download-instagram-videos#include-media-on-a-page)
+   * at the same page price. This takes longer. Check each post's `media_status`. A
+   * nonempty page with no available files returns an unbilled 503. Omit the flag to
+   * request previews with the same cursor.
+   *
+   * [See pricing](https://docs.influship.com/concepts/pricing#instagram-live-data)
+   *
+   * @example
+   * ```ts
+   * const response =
+   *   await client.raw.instagram.listProfilePosts('creator');
+   * ```
+   */
+  listProfilePosts(
+    username: string,
+    query: InstagramListProfilePostsParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<InstagramListProfilePostsResponse> {
+    return this._client.get(path`/v1/raw/instagram/profile/${username}/posts`, { query, ...options });
+  }
 }
 
 export interface InstagramSinglePostResponse {
@@ -793,6 +821,103 @@ export namespace InstagramGetTranscriptsResponse {
   }
 }
 
+export interface InstagramListProfilePostsResponse {
+  data: InstagramListProfilePostsResponse.Data;
+}
+
+export namespace InstagramListProfilePostsResponse {
+  export interface Data {
+    has_more: boolean;
+
+    /**
+     * Opaque continuation. Null on the final page.
+     */
+    next_cursor: string | null;
+
+    /**
+     * Public profile order. Pinned posts can appear ahead of newer ones.
+     */
+    order: 'grid';
+
+    posts: Array<Data.Post>;
+
+    scraped_at: string;
+
+    user_id: string;
+
+    username: string;
+  }
+
+  export namespace Data {
+    export interface Post {
+      id: string;
+
+      caption: string | null;
+
+      carousel_media_count: number | null;
+
+      /**
+       * Temporary preview image. Use include_media=true for direct media links.
+       */
+      display_url: string | null;
+
+      /**
+       * Whether the primary author matches the requested account. A grid can include
+       * collaborations.
+       */
+      owner_matches_profile: boolean;
+
+      owner_username: string;
+
+      post_type: 'image' | 'video' | 'carousel';
+
+      shortcode: string;
+
+      /**
+       * Carousel slides in source order. A missing URL means the file is unavailable.
+       */
+      carousel_items?: Array<Post.CarouselItem>;
+
+      /**
+       * Temporary photo URL for a single image post.
+       */
+      image_url?: string;
+
+      /**
+       * Present with include_media=true. Available means every file has a URL. Partial
+       * means some carousel slides lack a file URL. Unavailable means no file URL was
+       * found.
+       */
+      media_status?: 'available' | 'partial' | 'unavailable';
+
+      /**
+       * Temporary video URL for a video or Reel.
+       */
+      video_url?: string;
+    }
+
+    export namespace Post {
+      export interface CarouselItem {
+        index: number;
+
+        is_video: boolean;
+
+        platform_media_id: string;
+
+        /**
+         * Temporary photo or video cover URL.
+         */
+        display_url?: string;
+
+        /**
+         * Temporary video URL for a video slide.
+         */
+        video_url?: string;
+      }
+    }
+  }
+}
+
 export interface InstagramGetPostsParams {
   /**
    * Instagram post shortcodes from /p/, /reel/, or /tv/ URLs
@@ -831,6 +956,20 @@ export interface InstagramGetTranscriptsParams {
   language?: string;
 }
 
+export interface InstagramListProfilePostsParams {
+  /**
+   * Use next_cursor from the previous page with the same handle and credentials.
+   * Omit for the first page.
+   */
+  cursor?: string;
+
+  /**
+   * Request temporary image, video and carousel URLs for this page. Defaults to
+   * false. This takes longer. Check media_status on each post.
+   */
+  include_media?: boolean;
+}
+
 export declare namespace Instagram {
   export {
     type InstagramSinglePostResponse as InstagramSinglePostResponse,
@@ -840,9 +979,11 @@ export declare namespace Instagram {
     type InstagramGetProfileResponse as InstagramGetProfileResponse,
     type InstagramGetTranscriptResponse as InstagramGetTranscriptResponse,
     type InstagramGetTranscriptsResponse as InstagramGetTranscriptsResponse,
+    type InstagramListProfilePostsResponse as InstagramListProfilePostsResponse,
     type InstagramGetPostsParams as InstagramGetPostsParams,
     type InstagramGetProfileParams as InstagramGetProfileParams,
     type InstagramGetTranscriptParams as InstagramGetTranscriptParams,
     type InstagramGetTranscriptsParams as InstagramGetTranscriptsParams,
+    type InstagramListProfilePostsParams as InstagramListProfilePostsParams,
   };
 }

@@ -94,6 +94,7 @@ Types:
 - <code><a href="./src/resources/raw/instagram.ts">InstagramGetProfileResponse</a></code>
 - <code><a href="./src/resources/raw/instagram.ts">InstagramGetTranscriptResponse</a></code>
 - <code><a href="./src/resources/raw/instagram.ts">InstagramGetTranscriptsResponse</a></code>
+- <code><a href="./src/resources/raw/instagram.ts">InstagramListProfilePostsResponse</a></code>
 
 Methods:
 
@@ -102,6 +103,7 @@ Methods:
 - <code title="get /v1/raw/instagram/profile/{username}">client.raw.instagram.<a href="./src/resources/raw/instagram.ts">getProfile</a>(username, { ...params }) -> InstagramGetProfileResponse</code>
 - <code title="get /v1/raw/instagram/transcript/{shortcode}">client.raw.instagram.<a href="./src/resources/raw/instagram.ts">getTranscript</a>(shortcode, { ...params }) -> InstagramGetTranscriptResponse</code>
 - <code title="post /v1/raw/instagram/transcripts">client.raw.instagram.<a href="./src/resources/raw/instagram.ts">getTranscripts</a>({ ...params }) -> InstagramGetTranscriptsResponse</code>
+- <code title="get /v1/raw/instagram/profile/{username}/posts">client.raw.instagram.<a href="./src/resources/raw/instagram.ts">listProfilePosts</a>(username, { ...params }) -> InstagramListProfilePostsResponse</code>
 
 ## Youtube
 

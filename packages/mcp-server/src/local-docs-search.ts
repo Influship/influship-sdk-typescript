@@ -387,6 +387,32 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'list_profile_posts',
+    endpoint: '/v1/raw/instagram/profile/{username}/posts',
+    httpMethod: 'get',
+    summary: 'List Live Instagram Profile Posts',
+    description:
+      "Browse up to 12 public posts per page in profile grid order. Pinned posts can appear first. Pass `data.next_cursor` as `cursor` with the same username and credentials until `data.has_more` is false. Restart without a cursor after 15 minutes or if the grid changes.\n\nUse previews for fast scrolling. Set `include_media=true` on any page for [temporary file URLs](https://docs.influship.com/guides/download-instagram-videos#include-media-on-a-page) at the same page price. This takes longer. Check each post's `media_status`. A nonempty page with no available files returns an unbilled 503. Omit the flag to request previews with the same cursor.\n\n[See pricing](https://docs.influship.com/concepts/pricing#instagram-live-data)",
+    stainlessPath: '(resource) raw.instagram > (method) list_profile_posts',
+    qualified: 'client.raw.instagram.listProfilePosts',
+    params: ['username: string;', 'cursor?: string;', 'include_media?: boolean;'],
+    response:
+      "{ data: { has_more: boolean; next_cursor: string; order: 'grid'; posts: { id: string; caption: string; carousel_media_count: number; display_url: string; owner_matches_profile: boolean; owner_username: string; post_type: 'image' | 'video' | 'carousel'; shortcode: string; carousel_items?: object[]; image_url?: string; media_status?: 'available' | 'partial' | 'unavailable'; video_url?: string; }[]; scraped_at: string; user_id: string; username: string; }; }",
+    markdown:
+      "## list_profile_posts\n\n`client.raw.instagram.listProfilePosts(username: string, cursor?: string, include_media?: boolean): { data: object; }`\n\n**get** `/v1/raw/instagram/profile/{username}/posts`\n\nBrowse up to 12 public posts per page in profile grid order. Pinned posts can appear first. Pass `data.next_cursor` as `cursor` with the same username and credentials until `data.has_more` is false. Restart without a cursor after 15 minutes or if the grid changes.\n\nUse previews for fast scrolling. Set `include_media=true` on any page for [temporary file URLs](https://docs.influship.com/guides/download-instagram-videos#include-media-on-a-page) at the same page price. This takes longer. Check each post's `media_status`. A nonempty page with no available files returns an unbilled 503. Omit the flag to request previews with the same cursor.\n\n[See pricing](https://docs.influship.com/concepts/pricing#instagram-live-data)\n\n### Parameters\n\n- `username: string`\n  Instagram username with or without a leading @\n\n- `cursor?: string`\n  Use next_cursor from the previous page with the same handle and credentials. Omit for the first page.\n\n- `include_media?: boolean`\n  Request temporary image, video and carousel URLs for this page. Defaults to false. This takes longer. Check media_status on each post.\n\n### Returns\n\n- `{ data: { has_more: boolean; next_cursor: string; order: 'grid'; posts: { id: string; caption: string; carousel_media_count: number; display_url: string; owner_matches_profile: boolean; owner_username: string; post_type: 'image' | 'video' | 'carousel'; shortcode: string; carousel_items?: object[]; image_url?: string; media_status?: 'available' | 'partial' | 'unavailable'; video_url?: string; }[]; scraped_at: string; user_id: string; username: string; }; }`\n\n  - `data: { has_more: boolean; next_cursor: string; order: 'grid'; posts: { id: string; caption: string; carousel_media_count: number; display_url: string; owner_matches_profile: boolean; owner_username: string; post_type: 'image' | 'video' | 'carousel'; shortcode: string; carousel_items?: { index: number; is_video: boolean; platform_media_id: string; display_url?: string; video_url?: string; }[]; image_url?: string; media_status?: 'available' | 'partial' | 'unavailable'; video_url?: string; }[]; scraped_at: string; user_id: string; username: string; }`\n\n### Example\n\n```typescript\nimport Influship from 'influship';\n\nconst client = new Influship();\n\nconst response = await client.raw.instagram.listProfilePosts('creator');\n\nconsole.log(response);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.raw.instagram.listProfilePosts',
+        example:
+          "import Influship from 'influship';\n\nconst client = new Influship({\n  apiKey: process.env['INFLUSHIP_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.raw.instagram.listProfilePosts('creator');\n\nconsole.log(response.data);",
+      },
+      http: {
+        example:
+          'curl https://api.influship.com/v1/raw/instagram/profile/$USERNAME/posts \\\n    -H "X-API-Key: $INFLUSHIP_API_KEY"',
+      },
+    },
+  },
+  {
     name: 'get_post',
     endpoint: '/v1/raw/instagram/post/{shortcode}',
     httpMethod: 'get',
