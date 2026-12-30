@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.24.1](https://github.com/Influship/influship-sdk-typescript/compare/v0.24.0...v0.24.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **raw:** document successful Instagram pages when file URLs are unavailable ([4ca6ae6](https://github.com/Influship/influship-sdk-typescript/commit/4ca6ae692b175d79b5afc82d40c3b1689b847b86))
+
 ## [0.24.0](https://github.com/Influship/influship-sdk-typescript/compare/v0.23.0...v0.24.0) (2026-12-30)
 
 
