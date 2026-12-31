@@ -54,13 +54,13 @@ describe('raw read freshness', () => {
     for (const request of requests) expect(request.headers.get('X-Correlation')).toBe('internal-only');
   });
 
-  it('preserves the original options on existing projections and video filters', async () => {
+  it('preserves projection and video filters with an explicit cache age', async () => {
     const { raw, requests } = fixture();
-    await raw.instagram.getProfile('creator', { include_posts: true, post_limit: 8 });
+    await raw.instagram.getProfile('creator', { include_posts: true, post_limit: 8, cache_max_age: '3d' });
     await raw.tiktok.getVideo({ url: 'https://www.tiktok.com/@user/video/123', cache_max_age: '14d' });
     await raw.youtube.getChannel('@creator', { include_videos: false, cache_max_age: '1d' });
     const qs = requests.map((r) => new URL(r.url).searchParams);
-    expect(qs.map((q) => q.get('cache_max_age'))).toEqual([null, '14d', '1d']);
+    expect(qs.map((q) => q.get('cache_max_age'))).toEqual(['3d', '14d', '1d']);
     expect(qs[0]?.get('post_limit')).toBe('8');
     expect(qs[1]?.get('url')).toContain('/video/123');
     expect(qs[2]?.get('include_videos')).toBe('false');

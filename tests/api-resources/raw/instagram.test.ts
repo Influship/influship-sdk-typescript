@@ -67,7 +67,11 @@ describe('resource instagram', () => {
     await expect(
       client.raw.instagram.getProfile(
         'fitness_coach_jane',
-        { include_posts: true, post_limit: 12 },
+        {
+          cache_max_age: '1d',
+          include_posts: true,
+          post_limit: 12,
+        },
         { path: '/_stainless_unknown_path' },
       ),
     ).rejects.toThrow(Influship.NotFoundError);
