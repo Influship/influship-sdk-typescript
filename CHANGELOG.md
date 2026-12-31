@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.26.0](https://github.com/Influship/influship-sdk-typescript/compare/v0.25.0...v0.26.0) (2026-12-31)
+
+
+### Features
+
+* **raw:** support cache_max_age for Instagram profiles ([7c8ef96](https://github.com/Influship/influship-sdk-typescript/commit/7c8ef96785190c45325b772718701743471e06f7))
+
 ## [0.25.0](https://github.com/Influship/influship-sdk-typescript/compare/v0.24.2...v0.25.0) (2026-12-30)
 
 
